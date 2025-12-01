@@ -1,46 +1,78 @@
-from Game import GameStatus, Player
-from GomokuGame import GomokuGame
+from Game import Game, GameStatus, Player
+from GameFactory import GameFactory
 
 
 class ConsoleClient:
-    """A simple console-based client for playing Gomoku."""
+    """A simple console-based client for playing board games."""
 
     def __init__(self):
         """Initialize the console client."""
-        self._game: GomokuGame | None = None
+        self._game: Game | None = None
+        self._game_type: str = ""
 
     def run(self) -> None:
         """Main entry point to run the console client."""
         print("=" * 40)
-        print("  Welcome to Gomoku (Five in a Row)!")
+        print("  Welcome to the Board Game Platform!")
         print("=" * 40)
         print()
+
+        # Get game type from user
+        self._game_type = self._get_game_type()
+
+        # Create game instance using factory
+        self._game = GameFactory.create_game(self._game_type)
+        if self._game is None:
+            print(f"Game type '{self._game_type}' is not yet implemented.")
+            return
 
         # Get board size from user
         board_size = self._get_board_size()
 
-        # Create and start the game
-        self._game = GomokuGame()
+        # Start the game
         self._game.start(board_size)
 
-        print(f"\nGame started with {board_size}x{board_size} board.")
-        print("Commands: move x y | undo | resign | exit")
+        game_name = "Gomoku" if self._game_type == "gomoku" else "Go"
+        print(f"\n{game_name} game started with {board_size}x{board_size} board.")
+        print("Commands: move x y | undo | pass | resign | exit")
         print()
 
         # Main game loop
         self._game_loop()
 
+    def _get_game_type(self) -> str:
+        """Prompt the user to select a game type."""
+        supported = GameFactory.get_supported_games()
+        while True:
+            print(f"Available games: {', '.join(supported)}")
+            game_type = input("Select game type: ").strip().lower()
+            if game_type in supported:
+                return game_type
+            print(f"Invalid game type. Please choose from: {', '.join(supported)}")
+
     def _get_board_size(self) -> int:
         """Prompt the user for a valid board size."""
+        if self._game_type == "go":
+            default_size = 19
+            valid_sizes = [9, 13, 19]
+            prompt = "Enter board size (9, 13, or 19, default 19): "
+        else:
+            default_size = 15
+            valid_sizes = list(range(8, 20))
+            prompt = "Enter board size (8-19, default 15): "
+
         while True:
             try:
-                size_str = input("Enter board size (8-19, default 15): ").strip()
+                size_str = input(prompt).strip()
                 if size_str == "":
-                    return 15
+                    return default_size
                 size = int(size_str)
-                if 8 <= size <= 19:
+                if size in valid_sizes:
                     return size
-                print("Board size must be between 8 and 19.")
+                if self._game_type == "go":
+                    print("Board size must be 9, 13, or 19 for Go.")
+                else:
+                    print("Board size must be between 8 and 19.")
             except ValueError:
                 print("Please enter a valid number.")
 
@@ -128,6 +160,15 @@ class ConsoleClient:
             except ValueError:
                 print("Coordinates must be integers. Usage: move x y")
 
+        elif cmd == "pass":
+            if self._game.pass_turn():
+                print("Passed turn.")
+            else:
+                if self._game_type == "gomoku":
+                    print("Pass is not allowed in Gomoku.")
+                else:
+                    print("Cannot pass right now.")
+
         elif cmd == "undo":
             if self._game.undo():
                 print("Undid the last move.")
@@ -140,9 +181,21 @@ class ConsoleClient:
             player_name = "Black" if current == Player.BLACK else "White"
             print(f"{player_name} resigned.")
 
+        elif cmd == "save":
+            if len(parts) != 2:
+                print("Usage: save filename")
+            else:
+                print("Save feature not yet implemented.")
+
+        elif cmd == "load":
+            if len(parts) != 2:
+                print("Usage: load filename")
+            else:
+                print("Load feature not yet implemented.")
+
         else:
             print(f"Unknown command: {cmd}")
-            print("Commands: move x y | undo | resign | exit")
+            print("Commands: move x y | undo | pass | resign | exit")
 
         return True
 
