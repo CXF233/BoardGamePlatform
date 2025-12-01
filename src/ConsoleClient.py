@@ -13,6 +13,8 @@ class ConsoleClient:
         self._game: Game | None = None
         self._game_type: str = ""
         self._show_hints: bool = True
+        self._max_undos_per_game: int = 3
+        self._undo_count: int = 0
 
     def run(self) -> None:
         """Main entry point to run the console client."""
@@ -35,6 +37,7 @@ class ConsoleClient:
 
         # Start the game
         self._game.start(board_size)
+        self._undo_count = 0
 
         game_name = "Gomoku" if self._game_type == "gomoku" else "Go"
         print(f"\n{game_name} game started with {board_size}x{board_size} board.")
@@ -178,7 +181,10 @@ class ConsoleClient:
                     print("Cannot pass right now.")
 
         elif cmd == "undo":
-            if self._game.undo():
+            if self._undo_count >= self._max_undos_per_game:
+                print("You have reached the maximum number of undos for this game.")
+            elif self._game.undo():
+                self._undo_count += 1
                 print("Undid the last move.")
             else:
                 print("Nothing to undo.")
@@ -205,6 +211,7 @@ class ConsoleClient:
             else:
                 filename = parts[1]
                 if self._game.load_from_file(filename):
+                    self._undo_count = 0
                     print(f"Game loaded from {filename}.")
                 else:
                     print("Failed to load game (invalid file or format).")
@@ -216,12 +223,15 @@ class ConsoleClient:
             self._game_type = self._get_game_type()
             new_game = GameFactory.create_game(self._game_type)
             if new_game is None:
-                print(f"Game type '{self._game_type}' is not available. Keeping current game.")
+                print(
+                    f"Game type '{self._game_type}' is not available. Keeping current game."
+                )
                 return True
             # Ask for board size
             board_size = self._get_board_size()
             new_game.start(board_size)
             self._game = new_game
+            self._undo_count = 0
             game_name = "Gomoku" if self._game_type == "gomoku" else "Go"
             print(f"\n{game_name} game restarted with {board_size}x{board_size} board.")
 
