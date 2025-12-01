@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from enum import Enum
 
-from .Board import Board, Cell
+from Board import Board, Cell
 
 
 class GameStatus(Enum):

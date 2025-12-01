@@ -1,5 +1,5 @@
-from .Board import Board, Cell
-from .Game import Game, GameStatus, Player
+from Board import Board, Cell
+from Game import Game, GameStatus, Player
 
 
 class GomokuGame(Game):
