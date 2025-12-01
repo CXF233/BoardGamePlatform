@@ -5,10 +5,14 @@ from GameFactory import GameFactory
 class ConsoleClient:
     """A simple console-based client for playing board games."""
 
+    # Command hint line shown when hints are enabled
+    HINT_LINE = "Commands: move x y | undo | pass | resign | save f | load f | restart | help | showhint | hidehint | exit"
+
     def __init__(self):
         """Initialize the console client."""
         self._game: Game | None = None
         self._game_type: str = ""
+        self._show_hints: bool = True
 
     def run(self) -> None:
         """Main entry point to run the console client."""
@@ -34,7 +38,7 @@ class ConsoleClient:
 
         game_name = "Gomoku" if self._game_type == "gomoku" else "Go"
         print(f"\n{game_name} game started with {board_size}x{board_size} board.")
-        print("Commands: move x y | undo | pass | resign | exit")
+        print("Type 'help' for a list of commands.")
         print()
 
         # Main game loop
@@ -94,6 +98,10 @@ class ConsoleClient:
             current = self._game.get_current_player()
             player_name = "Black (X)" if current == Player.BLACK else "White (O)"
             print(f"Current player: {player_name}")
+
+            # Show command hints if enabled
+            if self._show_hints:
+                print(self.HINT_LINE)
 
             # Read and execute command
             command = input("> ").strip().lower()
@@ -201,9 +209,36 @@ class ConsoleClient:
                 else:
                     print("Failed to load game (invalid file or format).")
 
+        elif cmd == "restart":
+            print("Restarting game...")
+            print()
+            # Ask for new game type
+            self._game_type = self._get_game_type()
+            new_game = GameFactory.create_game(self._game_type)
+            if new_game is None:
+                print(f"Game type '{self._game_type}' is not available. Keeping current game.")
+                return True
+            # Ask for board size
+            board_size = self._get_board_size()
+            new_game.start(board_size)
+            self._game = new_game
+            game_name = "Gomoku" if self._game_type == "gomoku" else "Go"
+            print(f"\n{game_name} game restarted with {board_size}x{board_size} board.")
+
+        elif cmd == "help":
+            self._print_help()
+
+        elif cmd == "showhint":
+            self._show_hints = True
+            print("Hints are now ON.")
+
+        elif cmd == "hidehint":
+            self._show_hints = False
+            print("Hints are now OFF.")
+
         else:
             print(f"Unknown command: {cmd}")
-            print("Commands: move x y | undo | pass | resign | exit")
+            print(self.HINT_LINE)
 
         return True
 
@@ -226,6 +261,41 @@ class ConsoleClient:
         elif status == GameStatus.WHITE_RESIGNED:
             print("  Game Over: White resigned. Black (X) wins!")
         print("=" * 40)
+
+    def _print_help(self) -> None:
+        """Print detailed help information about all available commands."""
+        help_text = """
+========================================
+  Board Game Platform - Help
+========================================
+
+Game Commands:
+  move x y    - Place a stone at position (x, y)
+  pass        - Pass your turn (Go only)
+  undo        - Undo the last move
+  resign      - Resign the current game
+
+File Commands:
+  save <file> - Save the current game to a file
+  load <file> - Load a game from a file
+
+Session Commands:
+  restart     - Start a new game (can change game type)
+  exit        - Exit the program
+
+Display Commands:
+  help        - Show this help message
+  showhint    - Show command hints before each turn
+  hidehint    - Hide command hints
+
+Board Symbols:
+  .  - Empty cell
+  X  - Black stone
+  O  - White stone
+
+========================================
+"""
+        print(help_text)
 
 
 def main():

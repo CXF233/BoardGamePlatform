@@ -1,17 +1,3 @@
-"""
-Implement a simplified GoGame that implements the Game interface.
-
-This implementation includes:
-- Basic move rules with capture logic
-- No self-capture allowed
-- Pass and double-pass to end the game
-- Simple scoring: stones on board + captured stones
-- Undo with full state snapshots
-- Save/load to text file
-
-Ko and super-ko rules are ignored for this coursework.
-"""
-
 from dataclasses import dataclass
 
 from Board import Board, Cell
@@ -400,7 +386,10 @@ class GoGame(Game):
         for gx, gy in group:
             for dx, dy in self.DIRECTIONS:
                 nx, ny = gx + dx, gy + dy
-                if self._board.is_inside(nx, ny) and self._board.get(nx, ny) == Cell.EMPTY:
+                if (
+                    self._board.is_inside(nx, ny)
+                    and self._board.get(nx, ny) == Cell.EMPTY
+                ):
                     liberties.add((nx, ny))
 
         return len(liberties)
