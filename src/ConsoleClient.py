@@ -185,13 +185,21 @@ class ConsoleClient:
             if len(parts) != 2:
                 print("Usage: save filename")
             else:
-                print("Save feature not yet implemented.")
+                filename = parts[1]
+                if self._game.save_to_file(filename):
+                    print(f"Game saved to {filename}.")
+                else:
+                    print("Failed to save game.")
 
         elif cmd == "load":
             if len(parts) != 2:
                 print("Usage: load filename")
             else:
-                print("Load feature not yet implemented.")
+                filename = parts[1]
+                if self._game.load_from_file(filename):
+                    print(f"Game loaded from {filename}.")
+                else:
+                    print("Failed to load game (invalid file or format).")
 
         else:
             print(f"Unknown command: {cmd}")

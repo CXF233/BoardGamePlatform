@@ -95,6 +95,32 @@ class Game(ABC):
         """
         pass
 
+    @abstractmethod
+    def save_to_file(self, path: str) -> bool:
+        """
+        Serialize the current game state to a text file.
+
+        Args:
+            path: The file path to save to.
+
+        Returns:
+            True on success, False on failure.
+        """
+        pass
+
+    @abstractmethod
+    def load_from_file(self, path: str) -> bool:
+        """
+        Load the game state from a text file and replace the current state.
+
+        Args:
+            path: The file path to load from.
+
+        Returns:
+            True on success, False on failure.
+        """
+        pass
+
     def get_status(self) -> GameStatus:
         """
         Get the current game status.

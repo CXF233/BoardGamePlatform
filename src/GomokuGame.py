@@ -221,3 +221,116 @@ class GomokuGame(Game):
             The number of moves in the history.
         """
         return len(self._move_history)
+
+    def save_to_file(self, path: str) -> bool:
+        """
+        Save the current game state to a text file.
+
+        File format:
+            Line 1: "gomoku"
+            Line 2: board size N
+            Line 3: current player ("black" or "white")
+            Next N lines: board rows (. for empty, X for black, O for white)
+
+        Args:
+            path: The file path to save to.
+
+        Returns:
+            True on success, False on failure.
+        """
+        if self._board is None:
+            return False
+
+        try:
+            with open(path, "w") as f:
+                # Line 1: game type
+                f.write("gomoku\n")
+
+                # Line 2: board size
+                size = self._board.size
+                f.write(f"{size}\n")
+
+                # Line 3: current player
+                player_str = "black" if self._current_player == Player.BLACK else "white"
+                f.write(f"{player_str}\n")
+
+                # Next N lines: board state
+                for y in range(size):
+                    row = "".join(self._board.get(x, y).value for x in range(size))
+                    f.write(f"{row}\n")
+
+            return True
+        except (IOError, OSError):
+            return False
+
+    def load_from_file(self, path: str) -> bool:
+        """
+        Load game state from a text file.
+
+        Args:
+            path: The file path to load from.
+
+        Returns:
+            True on success, False on failure.
+        """
+        try:
+            with open(path, "r") as f:
+                lines = f.read().splitlines()
+
+            # Validate minimum number of lines
+            if len(lines) < 4:
+                return False
+
+            # Line 1: validate game type
+            if lines[0].strip().lower() != "gomoku":
+                return False
+
+            # Line 2: parse board size
+            try:
+                size = int(lines[1].strip())
+            except ValueError:
+                return False
+
+            if size < 8 or size > 19:
+                return False
+
+            # Validate we have enough lines for the board
+            if len(lines) < 3 + size:
+                return False
+
+            # Line 3: parse current player
+            player_str = lines[2].strip().lower()
+            if player_str == "black":
+                current_player = Player.BLACK
+            elif player_str == "white":
+                current_player = Player.WHITE
+            else:
+                return False
+
+            # Parse board lines
+            new_board = Board(size)
+            for y in range(size):
+                row = lines[3 + y]
+                if len(row) != size:
+                    return False
+
+                for x, char in enumerate(row):
+                    if char == ".":
+                        new_board.set(x, y, Cell.EMPTY)
+                    elif char == "X":
+                        new_board.set(x, y, Cell.BLACK)
+                    elif char == "O":
+                        new_board.set(x, y, Cell.WHITE)
+                    else:
+                        return False
+
+            # Successfully parsed - update game state
+            self._board = new_board
+            self._current_player = current_player
+            self._status = GameStatus.RUNNING
+            self._move_history.clear()  # Clear history since we don't store it in the file
+
+            return True
+
+        except (IOError, OSError):
+            return False
