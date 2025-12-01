@@ -1,8 +1,6 @@
 from Game import Game
 from GomokuGame import GomokuGame
-
-# GoGame import will be added once it's implemented
-# from GoGame import GoGame
+from GoGame import GoGame
 
 
 class GameFactory:
@@ -24,9 +22,7 @@ class GameFactory:
         if game_type == "gomoku":
             return GomokuGame()
         elif game_type == "go":
-            # TODO: Implement GoGame and return it here
-            # return GoGame()
-            return None
+            return GoGame()
         else:
             return None
 

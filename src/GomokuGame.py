@@ -251,7 +251,9 @@ class GomokuGame(Game):
                 f.write(f"{size}\n")
 
                 # Line 3: current player
-                player_str = "black" if self._current_player == Player.BLACK else "white"
+                player_str = (
+                    "black" if self._current_player == Player.BLACK else "white"
+                )
                 f.write(f"{player_str}\n")
 
                 # Next N lines: board state
