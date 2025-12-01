@@ -4,9 +4,12 @@ from enum import Enum
 class Cell(Enum):
     """Represents the state of a cell on the board."""
 
-    EMPTY = 0
-    BLACK = 1
-    WHITE = 2
+    EMPTY = "."
+    BLACK = "X"
+    WHITE = "O"
+    # EMPTY = 0
+    # BLACK = 1
+    # WHITE = 2
 
 
 class Board:
