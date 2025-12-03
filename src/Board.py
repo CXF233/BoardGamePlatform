@@ -1,3 +1,14 @@
+"""Board utilities: a small square board and cell enums used by games.
+
+This module provides the `Cell` enum for representing empty/black/white
+stones and the `Board` class which is a minimal square board used by the
+game implementations (Go, Gomoku).
+
+Classes:
+    - Cell: Enum for cell contents (EMPTY, BLACK, WHITE)
+    - Board: Mutable square grid with helpers for get/set and copying
+"""
+
 from enum import Enum
 
 
@@ -7,9 +18,6 @@ class Cell(Enum):
     EMPTY = "."
     BLACK = "X"
     WHITE = "O"
-    # EMPTY = 0
-    # BLACK = 1
-    # WHITE = 2
 
 
 class Board:

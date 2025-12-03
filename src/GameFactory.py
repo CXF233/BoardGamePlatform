@@ -1,3 +1,10 @@
+"""Factory helpers for creating supported game instances.
+
+Use `GameFactory.create_game("gomoku")` or `("go")` to obtain a
+concrete `Game` instance. `get_supported_games()` returns the list
+of recognized game type strings.
+"""
+
 from Game import Game
 from GomokuGame import GomokuGame
 from GoGame import GoGame

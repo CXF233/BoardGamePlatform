@@ -1,8 +1,13 @@
-"""
-Tkinter-based GUI client for the board game platform.
+"""Tkinter-based GUI client for the board game platform.
 
-This GUI uses the existing Game interface (GomokuGame, GoGame) via GameFactory,
-without modifying any game logic. It provides a graphical alternative to ConsoleClient.
+This module provides `GuiClient`, a graphical alternative to the
+`ConsoleClient`. It uses the same `Game` interface via `GameFactory`
+without modifying any game logic.
+
+Classes:
+    - GuiClient: Main GUI class managing Tkinter widgets and game state
+Functions:
+    - run_gui: Convenience entry-point that instantiates and starts `GuiClient`
 """
 
 import tkinter as tk

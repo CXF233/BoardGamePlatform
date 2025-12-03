@@ -1,8 +1,10 @@
-"""
-Entry point for the Tkinter GUI client.
+"""Entry point for the Tkinter GUI client.
 
-Run this file to start the graphical board game interface:
+Run this file to start the graphical board game interface::
+
     python src/main_gui.py
+
+Requires Tkinter to be installed (bundled with most Python distributions).
 """
 
 from GuiClient import run_gui

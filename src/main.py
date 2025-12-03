@@ -1,5 +1,8 @@
-"""
-Main entry point for the board game platform.
+"""Main entry point for the console-based board game platform.
+
+Run this file to start the text-mode board game UI::
+
+    python src/main.py
 """
 
 from ConsoleClient import main

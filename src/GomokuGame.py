@@ -1,3 +1,10 @@
+"""Gomoku (Five-in-a-row) game implementation.
+
+Provides `GomokuGame` which implements the `Game` interface. The
+implementation supports placing stones, undo, save/load and detects
+five-in-a-row win conditions.
+"""
+
 from Board import Board, Cell
 from Game import Game, GameStatus, Player
 

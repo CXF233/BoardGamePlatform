@@ -1,3 +1,10 @@
+"""Simplified Go game implementation.
+
+This module implements a basic Go game (no ko rule) including move
+placement, capture logic, passing, scoring and simple save/load support.
+It exposes `GoGame` and a private `GoSnapshot` dataclass used for undo.
+"""
+
 from dataclasses import dataclass
 
 from Board import Board, Cell

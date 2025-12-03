@@ -1,8 +1,23 @@
+"""Smoke test 2 – GomokuGame core functionality.
+
+This script verifies:
+  - Basic game flow (start, play_move, undo)
+  - Win condition detection (five in a row)
+  - Draw detection on a small board
+
+Run with::
+
+    python -m pytest test/smoke-test-2.py -v
+    # or directly
+    python test/smoke-test-2.py
+"""
+
 from src.GomokuGame import GomokuGame
 from src.Game import GameStatus
 
 
-def print_board(game):
+def print_board(game: GomokuGame) -> None:
+    """Print the game board to stdout (debugging helper)."""
     b = game._board
     for y in range(b.size):
         row = "".join(b.get(x, y).value for x in range(b.size))
@@ -10,7 +25,8 @@ def print_board(game):
     print()
 
 
-def test_basic_flow():
+def test_basic_flow() -> None:
+    """Test game start, move placement, player switching, undo, and illegal moves."""
     game = GomokuGame()
     game.start(10)
 
@@ -35,10 +51,8 @@ def test_basic_flow():
     print("Basic flow test passed!")
 
 
-def test_win_condition():
-    """
-    Black plays a horizontal 5
-    """
+def test_win_condition() -> None:
+    """Black plays a horizontal five-in-a-row and wins."""
     game = GomokuGame()
     game.start(10)
 
@@ -54,10 +68,8 @@ def test_win_condition():
     print("Win condition test passed!")
 
 
-def test_draw():
-    """
-    Force a small board to fill completely with no win
-    """
+def test_draw() -> None:
+    """Force a 3×3 board to fill completely with no five-in-a-row (draw)."""
     game = GomokuGame()
     game.start(3)  # 3x3 small board = easy draw
 

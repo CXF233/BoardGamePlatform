@@ -1,3 +1,11 @@
+"""Console client for the board game platform.
+
+This module provides `ConsoleClient`, a simple text-based interface that
+interacts with `Game` implementations. It supports starting games,
+executing commands (move, pass, undo, save, load, resign, etc.) and printing
+the board to the terminal.
+"""
+
 from Game import Game, GameStatus, Player
 from GameFactory import GameFactory
 

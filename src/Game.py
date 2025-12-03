@@ -1,3 +1,11 @@
+"""Abstract game interface and shared enums.
+
+This module defines the common `Game` abstract base class and related
+enums (`GameStatus`, `Player`) that the concrete game implementations
+(`GoGame`, `GomokuGame`) implement. Clients (console/gui) interact with
+games through this interface.
+"""
+
 from abc import ABC, abstractmethod
 from enum import Enum
 
