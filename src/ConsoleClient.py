@@ -11,7 +11,7 @@ import time
 from Game import Game, GameStatus, Player
 from GameFactory import GameFactory
 from GameRecorder import GameRecorder
-from ReversiAI import choose_random_move, choose_weighted_move
+from ReversiAI import choose_mcts_move, choose_random_move, choose_weighted_move
 
 
 class ConsoleClient:
@@ -24,6 +24,7 @@ class ConsoleClient:
     CONTROLLER_HUMAN = "human"
     CONTROLLER_AI1 = "ai1"
     CONTROLLER_AI2 = "ai2"
+    CONTROLLER_AI3 = "ai3"
 
     def __init__(self):
         """Initialize the console client."""
@@ -129,16 +130,18 @@ class ConsoleClient:
             self.CONTROLLER_HUMAN,
             self.CONTROLLER_AI1,
             self.CONTROLLER_AI2,
+            self.CONTROLLER_AI3,
         ]
 
         print("\nSelect controllers for each player:")
         print("  human - Human player")
         print("  ai1   - Level 1 AI (random moves)")
         print("  ai2   - Level 2 AI (positional strategy)")
+        print("  ai3   - Level 3 AI (MCTS, strongest)")
 
         # Get Black controller
         while True:
-            ctrl = input("Controller for Black (human/ai1/ai2): ").strip().lower()
+            ctrl = input("Controller for Black (human/ai1/ai2/ai3): ").strip().lower()
             if ctrl in valid_controllers:
                 self._black_controller = ctrl
                 break
@@ -146,7 +149,7 @@ class ConsoleClient:
 
         # Get White controller
         while True:
-            ctrl = input("Controller for White (human/ai1/ai2): ").strip().lower()
+            ctrl = input("Controller for White (human/ai1/ai2/ai3): ").strip().lower()
             if ctrl in valid_controllers:
                 self._white_controller = ctrl
                 break
@@ -162,6 +165,8 @@ class ConsoleClient:
                 return "ai1 (Level 1, random)"
             elif ctrl == self.CONTROLLER_AI2:
                 return "ai2 (Level 2, positional)"
+            elif ctrl == self.CONTROLLER_AI3:
+                return "ai3 (Level 3, MCTS)"
             return "human"
 
         print(f"  Black: {fmt(self._black_controller)}")
@@ -247,7 +252,10 @@ class ConsoleClient:
         time.sleep(0.3)
 
         # Get AI move based on controller type
-        if controller == self.CONTROLLER_AI2:
+        if controller == self.CONTROLLER_AI3:
+            move = choose_mcts_move(self._game)
+            ai_label = "AI3"
+        elif controller == self.CONTROLLER_AI2:
             move = choose_weighted_move(self._game)
             ai_label = "AI2"
         else:  # ai1
@@ -499,7 +507,8 @@ AI Support (Reversi only):
   When starting a Reversi game, you can choose controllers:
     - human: You control this player
     - ai1:   Level 1 AI (random legal moves)
-    - ai2:   Level 2 AI (positional strategy, stronger)
+    - ai2:   Level 2 AI (positional strategy)
+    - ai3:   Level 3 AI (MCTS, strongest)
   AI turns are executed automatically.
 
 Replay Mode:
