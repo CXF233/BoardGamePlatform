@@ -47,7 +47,9 @@ class ConsoleClient:
         self._game.start(board_size)
         self._undo_count = 0
 
-        game_name = "Gomoku" if self._game_type == "gomoku" else "Go"
+        game_name = {"gomoku": "Gomoku", "go": "Go", "reversi": "Reversi"}.get(
+            self._game_type, self._game_type.capitalize()
+        )
         print(f"\n{game_name} game started with {board_size}x{board_size} board.")
         print("Type 'help' for a list of commands.")
         print()
@@ -67,7 +69,11 @@ class ConsoleClient:
 
     def _get_board_size(self) -> int:
         """Prompt the user for a valid board size."""
-        if self._game_type == "go":
+        if self._game_type == "reversi":
+            # Reversi is fixed at 8x8
+            print("Reversi uses a fixed 8x8 board.")
+            return 8
+        elif self._game_type == "go":
             default_size = 19
             valid_sizes = [9, 13, 19]
             prompt = "Enter board size (9, 13, or 19, default 19): "
@@ -185,6 +191,8 @@ class ConsoleClient:
             else:
                 if self._game_type == "gomoku":
                     print("Pass is not allowed in Gomoku.")
+                elif self._game_type == "reversi":
+                    print("Cannot pass: you have legal moves available.")
                 else:
                     print("Cannot pass right now.")
 
@@ -240,7 +248,9 @@ class ConsoleClient:
             new_game.start(board_size)
             self._game = new_game
             self._undo_count = 0
-            game_name = "Gomoku" if self._game_type == "gomoku" else "Go"
+            game_name = {"gomoku": "Gomoku", "go": "Go", "reversi": "Reversi"}.get(
+                self._game_type, self._game_type.capitalize()
+            )
             print(f"\n{game_name} game restarted with {board_size}x{board_size} board.")
 
         elif cmd == "help":
@@ -289,7 +299,7 @@ class ConsoleClient:
 
 Game Commands:
   move x y    - Place a stone at position (x, y)
-  pass        - Pass your turn (Go only)
+  pass        - Pass your turn (Go: anytime; Reversi: only when no legal moves)
   undo        - Undo the last move
   resign      - Resign the current game
 

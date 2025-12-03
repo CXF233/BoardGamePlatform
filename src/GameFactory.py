@@ -8,6 +8,7 @@ of recognized game type strings.
 from Game import Game
 from GomokuGame import GomokuGame
 from GoGame import GoGame
+from ReversiGame import ReversiGame
 
 
 class GameFactory:
@@ -30,6 +31,8 @@ class GameFactory:
             return GomokuGame()
         elif game_type == "go":
             return GoGame()
+        elif game_type == "reversi":
+            return ReversiGame()
         else:
             return None
 
@@ -41,4 +44,4 @@ class GameFactory:
         Returns:
             A list of supported game type strings.
         """
-        return ["gomoku", "go"]
+        return ["gomoku", "go", "reversi"]

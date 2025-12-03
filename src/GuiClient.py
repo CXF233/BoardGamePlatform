@@ -53,15 +53,15 @@ class GuiClient:
         # Game type selection
         ttk.Label(top_frame, text="Game:").grid(row=0, column=0, padx=5)
         self._game_type_var = tk.StringVar(value="gomoku")
-        game_type_combo = ttk.Combobox(
+        self._game_type_combo = ttk.Combobox(
             top_frame,
             textvariable=self._game_type_var,
             values=GameFactory.get_supported_games(),
             state="readonly",
             width=10,
         )
-        game_type_combo.grid(row=0, column=1, padx=5)
-        game_type_combo.bind("<<ComboboxSelected>>", self._on_game_type_changed)
+        self._game_type_combo.grid(row=0, column=1, padx=5)
+        self._game_type_combo.bind("<<ComboboxSelected>>", self._on_game_type_changed)
 
         # Board size selection
         ttk.Label(top_frame, text="Size:").grid(row=0, column=2, padx=5)
@@ -176,12 +176,19 @@ class GuiClient:
     def _on_game_type_changed(self, event=None) -> None:
         """Update board size options when game type changes."""
         game_type = self._game_type_var.get()
-        if game_type == "go":
+        if game_type == "reversi":
+            # Reversi is fixed at 8x8
+            self._size_combo["values"] = ["8"]
+            self._board_size_var.set("8")
+            self._size_combo["state"] = "disabled"
+        elif game_type == "go":
             self._size_combo["values"] = ["9", "13", "19"]
             self._board_size_var.set("19")
+            self._size_combo["state"] = "readonly"
         else:
             self._size_combo["values"] = [str(i) for i in range(8, 20)]
             self._board_size_var.set("15")
+            self._size_combo["state"] = "readonly"
 
     def _set_game_buttons_state(self, state: str) -> None:
         """Enable or disable game action buttons."""
@@ -425,6 +432,8 @@ class GuiClient:
         else:
             if self._game_type == "gomoku":
                 self._show_message("Pass not allowed in Gomoku")
+            elif self._game_type == "reversi":
+                self._show_message("You have legal moves")
             else:
                 self._show_message("Cannot pass now")
 
