@@ -1,3 +1,15 @@
+"""Reversi (Othello) game implementation.
+
+This module provides `ReversiGame` implementing the `Game` interface
+using the project's `Board`, `Cell`, `Player` and `GameStatus` types.
+
+File format for save/load:
+Line 1: "reversi"
+Line 2: board size (8)
+Line 3: current player ("black" or "white")
+Lines 4-11: 8 rows of board using '.', 'X', 'O'
+"""
+
 from dataclasses import dataclass
 from typing import List, Tuple
 
