@@ -10,6 +10,7 @@ import time
 
 from Game import Game, GameStatus, Player
 from GameFactory import GameFactory
+from GameRecorder import GameRecorder
 from ReversiAI import choose_random_move, choose_weighted_move
 
 
@@ -34,6 +35,8 @@ class ConsoleClient:
         # Controller settings for each player (used for Reversi AI)
         self._black_controller: str = self.CONTROLLER_HUMAN
         self._white_controller: str = self.CONTROLLER_HUMAN
+        # Game recorder for move history
+        self._recorder: GameRecorder = GameRecorder()
 
     def run(self) -> None:
         """Main entry point to run the console client."""
@@ -65,6 +68,9 @@ class ConsoleClient:
         # Start the game
         self._game.start(board_size)
         self._undo_count = 0
+
+        # Start recording the game
+        self._recorder.start_new_game(self._game_type, board_size)
 
         game_name = {"gomoku": "Gomoku", "go": "Go", "reversi": "Reversi"}.get(
             self._game_type, self._game_type.capitalize()
@@ -175,6 +181,23 @@ class ConsoleClient:
         """Check if the current player is controlled by AI."""
         return self._get_current_controller() != self.CONTROLLER_HUMAN
 
+    def _get_replay_filename(self, game_filename: str) -> str:
+        """
+        Generate a replay filename from the game save filename.
+
+        Args:
+            game_filename: The original game save filename.
+
+        Returns:
+            A filename with .replay.json extension.
+        """
+        # Remove existing extension if present
+        if "." in game_filename:
+            base = game_filename.rsplit(".", 1)[0]
+        else:
+            base = game_filename
+        return f"{base}.replay.json"
+
     def _game_loop(self) -> None:
         """Main game loop: print board, read command, execute."""
         while True:
@@ -235,10 +258,14 @@ class ConsoleClient:
             x, y = move
             print(f"{ai_label} ({player_name}) plays: {x} {y}")
             self._game.play_move(x, y)
+            # Record the AI move
+            self._recorder.record_move(current, "move", x, y)
         else:
             # No legal moves, try to pass
             if self._game.pass_turn():
                 print(f"{ai_label} ({player_name}) passes (no legal moves).")
+                # Record the AI pass
+                self._recorder.record_move(current, "pass")
             else:
                 # This shouldn't happen in a valid Reversi game
                 print(f"{ai_label} ({player_name}) cannot move or pass.")
@@ -294,16 +321,24 @@ class ConsoleClient:
             try:
                 x = int(parts[1])
                 y = int(parts[2])
+                # Capture current player before move (it changes after play_move)
+                current_player = self._game.get_current_player()
                 if self._game.play_move(x, y):
                     print(f"Placed stone at ({x}, {y}).")
+                    # Record the move
+                    self._recorder.record_move(current_player, "move", x, y)
                 else:
                     print(f"Invalid move at ({x}, {y}). Try again.")
             except ValueError:
                 print("Coordinates must be integers. Usage: move x y")
 
         elif cmd == "pass":
+            # Capture current player before pass
+            current_player = self._game.get_current_player()
             if self._game.pass_turn():
                 print("Passed turn.")
+                # Record the pass
+                self._recorder.record_move(current_player, "pass")
             else:
                 if self._game_type == "gomoku":
                     print("Pass is not allowed in Gomoku.")
@@ -323,6 +358,8 @@ class ConsoleClient:
 
         elif cmd == "resign":
             current = self._game.get_current_player()
+            # Record the resign before changing game state
+            self._recorder.record_move(current, "resign")
             self._game.resign()
             player_name = "Black" if current == Player.BLACK else "White"
             print(f"{player_name} resigned.")
@@ -332,8 +369,16 @@ class ConsoleClient:
                 print("Usage: save filename")
             else:
                 filename = parts[1]
+                # Save the game state
                 if self._game.save_to_file(filename):
-                    print(f"Game saved to {filename}.")
+                    # Generate replay filename and save replay
+                    replay_filename = self._get_replay_filename(filename)
+                    if self._recorder.save_to_file(replay_filename):
+                        print(
+                            f"Game saved to {filename} and replay to {replay_filename}."
+                        )
+                    else:
+                        print(f"Game saved to {filename}, but failed to save replay.")
                 else:
                     print("Failed to save game.")
 
@@ -344,7 +389,11 @@ class ConsoleClient:
                 filename = parts[1]
                 if self._game.load_from_file(filename):
                     self._undo_count = 0
+                    # Reset recorder for the loaded game (start fresh from this position)
+                    board_size = self._game.get_board().size
+                    self._recorder.start_new_game(self._game_type, board_size)
                     print(f"Game loaded from {filename}.")
+                    print("Note: Replay recording restarted from loaded position.")
                 else:
                     print("Failed to load game (invalid file or format).")
 
@@ -370,6 +419,8 @@ class ConsoleClient:
             new_game.start(board_size)
             self._game = new_game
             self._undo_count = 0
+            # Start recording the new game
+            self._recorder.start_new_game(self._game_type, board_size)
             game_name = {"gomoku": "Gomoku", "go": "Go", "reversi": "Reversi"}.get(
                 self._game_type, self._game_type.capitalize()
             )
@@ -427,7 +478,7 @@ Game Commands:
   resign      - Resign the current game
 
 File Commands:
-  save <file> - Save the current game to a file
+  save <file> - Save the current game to a file (also saves replay)
   load <file> - Load a game from a file
 
 Session Commands:
