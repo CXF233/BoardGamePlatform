@@ -10,7 +10,7 @@ import time
 
 from Game import Game, GameStatus, Player
 from GameFactory import GameFactory
-from ReversiAI import choose_random_move
+from ReversiAI import choose_random_move, choose_weighted_move
 
 
 class ConsoleClient:
@@ -22,6 +22,7 @@ class ConsoleClient:
     # Valid controller types
     CONTROLLER_HUMAN = "human"
     CONTROLLER_AI1 = "ai1"
+    CONTROLLER_AI2 = "ai2"
 
     def __init__(self):
         """Initialize the console client."""
@@ -118,25 +119,30 @@ class ConsoleClient:
 
     def _get_controller_settings(self) -> None:
         """Prompt the user to choose controllers for Black and White (Reversi only)."""
-        valid_controllers = [self.CONTROLLER_HUMAN, self.CONTROLLER_AI1]
+        valid_controllers = [
+            self.CONTROLLER_HUMAN,
+            self.CONTROLLER_AI1,
+            self.CONTROLLER_AI2,
+        ]
 
         print("\nSelect controllers for each player:")
         print("  human - Human player")
         print("  ai1   - Level 1 AI (random moves)")
+        print("  ai2   - Level 2 AI (positional strategy)")
 
         # Get Black controller
         while True:
-            choice = input("Controller for Black (human/ai1): ").strip().lower()
-            if choice in valid_controllers:
-                self._black_controller = choice
+            ctrl = input("Controller for Black (human/ai1/ai2): ").strip().lower()
+            if ctrl in valid_controllers:
+                self._black_controller = ctrl
                 break
             print(f"Invalid choice. Please enter: {', '.join(valid_controllers)}")
 
         # Get White controller
         while True:
-            choice = input("Controller for White (human/ai1): ").strip().lower()
-            if choice in valid_controllers:
-                self._white_controller = choice
+            ctrl = input("Controller for White (human/ai1/ai2): ").strip().lower()
+            if ctrl in valid_controllers:
+                self._white_controller = ctrl
                 break
             print(f"Invalid choice. Please enter: {', '.join(valid_controllers)}")
 
@@ -147,8 +153,10 @@ class ConsoleClient:
 
         def fmt(ctrl: str) -> str:
             if ctrl == self.CONTROLLER_AI1:
-                return "AI (Level 1 - Random)"
-            return "Human"
+                return "ai1 (Level 1, random)"
+            elif ctrl == self.CONTROLLER_AI2:
+                return "ai2 (Level 2, positional)"
+            return "human"
 
         print(f"  Black: {fmt(self._black_controller)}")
         print(f"  White: {fmt(self._white_controller)}")
@@ -210,24 +218,30 @@ class ConsoleClient:
 
         current = self._game.get_current_player()
         player_name = "Black" if current == Player.BLACK else "White"
+        controller = self._get_current_controller()
 
         # Small delay for better UX in AI vs AI games
         time.sleep(0.3)
 
-        # Get AI move
-        move = choose_random_move(self._game)
+        # Get AI move based on controller type
+        if controller == self.CONTROLLER_AI2:
+            move = choose_weighted_move(self._game)
+            ai_label = "AI2"
+        else:  # ai1
+            move = choose_random_move(self._game)
+            ai_label = "AI1"
 
         if move is not None:
             x, y = move
-            print(f"AI ({player_name}) plays: {x} {y}")
+            print(f"{ai_label} ({player_name}) plays: {x} {y}")
             self._game.play_move(x, y)
         else:
             # No legal moves, try to pass
             if self._game.pass_turn():
-                print(f"AI ({player_name}) passes (no legal moves).")
+                print(f"{ai_label} ({player_name}) passes (no legal moves).")
             else:
                 # This shouldn't happen in a valid Reversi game
-                print(f"AI ({player_name}) cannot move or pass.")
+                print(f"{ai_label} ({player_name}) cannot move or pass.")
 
     def _print_board(self) -> None:
         """Print the current board state with coordinates."""
@@ -434,6 +448,7 @@ AI Support (Reversi only):
   When starting a Reversi game, you can choose controllers:
     - human: You control this player
     - ai1:   Level 1 AI (random legal moves)
+    - ai2:   Level 2 AI (positional strategy, stronger)
   AI turns are executed automatically.
 
 ========================================
