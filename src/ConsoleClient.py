@@ -502,6 +502,10 @@ AI Support (Reversi only):
     - ai2:   Level 2 AI (positional strategy, stronger)
   AI turns are executed automatically.
 
+Replay Mode:
+  To replay a saved game, run:
+    python replay_console.py <replay_file.json>
+
 ========================================
 """
         print(help_text)
