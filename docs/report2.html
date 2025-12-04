@@ -1,0 +1,1762 @@
+<!DOCTYPE html><html><head>
+      <title>report2</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////Users/chenxf/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.20/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      <script type="text/javascript" src="file:////Users/chenxf/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.20/crossnote/dependencies/mermaid/mermaid.min.js" charset="UTF-8"></script>
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="棋类对战平台--实验报告">棋类对战平台 — 实验报告 </h1>
+<blockquote>
+<p><strong>课程名称：</strong> 清华大学《面向对象技术与应用》<br>
+<strong>项目名称：</strong> 棋类对战平台 (Board Game Platform)<br>
+<strong>完成日期：</strong> 2025 年 12 月</p>
+</blockquote>
+<hr>
+<h2 id="目录">目录 </h2>
+<ol>
+<li><a href="#1-%E5%BC%95%E8%A8%80">引言</a></li>
+<li><a href="#2-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E4%BB%BB%E5%8A%A1%E6%8B%86%E8%A7%A3">需求分析与任务拆解</a></li>
+<li><a href="#3-%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%96%B9%E5%BC%8F">实验环境与运行方式</a></li>
+<li><a href="#4-%E7%B3%BB%E7%BB%9F%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A1">系统总体设计</a></li>
+<li><a href="#5-%E5%85%B3%E9%94%AE%E6%A8%A1%E5%9D%97%E4%B8%8E%E5%AE%9E%E7%8E%B0%E7%BB%86%E8%8A%82">关键模块与实现细节</a></li>
+<li><a href="#6-%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F%E4%B8%8E%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E5%8E%9F%E5%88%99%E4%BD%93%E7%8E%B0">设计模式与面向对象原则体现</a></li>
+<li><a href="#7-%E5%AE%9E%E9%AA%8C%E6%AD%A5%E9%AA%A4%E4%B8%8E%E6%B5%8B%E8%AF%95%E7%BB%93%E6%9E%9C">实验步骤与测试结果</a></li>
+<li><a href="#8-%E5%AE%9E%E9%AA%8C%E6%80%BB%E7%BB%93%E4%B8%8E%E5%8F%8D%E6%80%9D">实验总结与反思</a></li>
+<li><a href="#9-%E9%99%84%E5%BD%95">附录</a></li>
+</ol>
+<hr>
+<h2 id="1-引言">1. 引言 </h2>
+<h3 id="11-实验背景">1.1 实验背景 </h3>
+<p>本项目是清华大学《面向对象技术与应用》课程的大作业，题目为"棋类对战平台"。该平台需要支持多种棋类游戏的对战，包括五子棋（Gomoku）、围棋（Go）和黑白棋（Reversi），并提供控制台和图形化两种用户界面。</p>
+<h3 id="12-项目目标">1.2 项目目标 </h3>
+<p>本项目的开发分为两个阶段：</p>
+<p><strong>第一阶段 (Phase 1)：</strong> 建立基础架构和核心功能</p>
+<ul>
+<li>实现统一的游戏抽象接口 <code>Game</code></li>
+<li>完成五子棋和围棋的规则实现</li>
+<li>提供 Console 和 GUI 两种客户端</li>
+<li>实现存档/读档和悔棋功能</li>
+</ul>
+<p><strong>第二阶段 (Phase 2)：</strong> 功能扩展</p>
+<ul>
+<li>新增黑白棋游戏类型</li>
+<li>实现三个级别的 AI 对手</li>
+<li>添加棋局录像与回放功能</li>
+<li>实现用户账号管理系统</li>
+</ul>
+<h3 id="13-本文目的">1.3 本文目的 </h3>
+<p>本文档旨在汇总棋类对战平台的完整设计与实现，详细说明系统架构、关键模块、设计模式的应用，以及扩展部分（黑白棋、AI、账号、录像）的实现方案，为课程考核提供完整的设计文档。</p>
+<hr>
+<h2 id="2-需求分析与任务拆解">2. 需求分析与任务拆解 </h2>
+<h3 id="21-基本功能需求">2.1 基本功能需求 </h3>
+<p>根据课程作业要求，本项目需要实现以下基本功能：</p>
+<table>
+<thead>
+<tr>
+<th>需求项</th>
+<th>描述</th>
+<th>实现状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多游戏支持</td>
+<td>在同一平台支持多种棋类游戏</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>五子棋规则</td>
+<td>五子连珠获胜、落子验证、平局检测</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>围棋规则</td>
+<td>提子逻辑、禁入规则、双方连续 pass 结束</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>控制台界面</td>
+<td>文本交互，支持命令行操作</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>图形界面</td>
+<td>Tkinter GUI，点击落子</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>存档/读档</td>
+<td>游戏状态持久化到文件</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>悔棋功能</td>
+<td>撤销上一步操作</td>
+<td>✅ 已完成</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-扩展功能需求phase-2">2.2 扩展功能需求（Phase 2） </h3>
+<table>
+<thead>
+<tr>
+<th>需求项</th>
+<th>描述</th>
+<th>实现状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>黑白棋</td>
+<td>实现标准 8×8 黑白棋规则</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>AI 对手</td>
+<td>至少两个级别的 AI</td>
+<td>✅ 已完成（3 级）</td>
+</tr>
+<tr>
+<td>录像回放</td>
+<td>记录对局过程，支持回放</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>用户账号</td>
+<td>登录/注册/游客模式，战绩统计</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td>网络对战</td>
+<td>多人在线对战</td>
+<td>❌ 未实现</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-功能实现总结">2.3 功能实现总结 </h3>
+<p>本项目最终实现了除网络对战外的所有需求功能。网络对战由于时间限制未能完成，但系统架构已预留了扩展空间，未来可以通过增加网络模块实现该功能。</p>
+<hr>
+<h2 id="3-实验环境与运行方式">3. 实验环境与运行方式 </h2>
+<h3 id="31-开发环境">3.1 开发环境 </h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>版本/说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编程语言</td>
+<td>Python 3.11+</td>
+</tr>
+<tr>
+<td>GUI 框架</td>
+<td>Tkinter（Python 标准库）</td>
+</tr>
+<tr>
+<td>操作系统</td>
+<td>macOS / Windows / Linux</td>
+</tr>
+<tr>
+<td>开发工具</td>
+<td>Visual Studio Code</td>
+</tr>
+<tr>
+<td>版本控制</td>
+<td>Git</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-工程目录结构">3.2 工程目录结构 </h3>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>homework-big/
+├── src/                          # 源代码目录
+│   ├── Board.py                  # 棋盘和格子枚举
+│   ├── Game.py                   # 游戏抽象基类
+│   ├── GomokuGame.py             # 五子棋实现
+│   ├── GoGame.py                 # 围棋实现
+│   ├── ReversiGame.py            # 黑白棋实现
+│   ├── ReversiAI.py              # 黑白棋 AI 策略
+│   ├── GameFactory.py            # 游戏工厂
+│   ├── GameRecorder.py           # 录像记录器
+│   ├── Accounts.py               # 账号系统
+│   ├── ConsoleClient.py          # 控制台客户端
+│   ├── GuiClient.py              # GUI 客户端
+│   ├── main.py                   # 控制台入口
+│   ├── main_gui.py               # GUI 入口
+│   ├── replay_console.py         # 控制台回放工具
+│   └── reversi_ai_battle.py      # AI 自博弈测试脚本
+├── docs/                         # 文档目录
+│   ├── design_phase1_snapshot.md # Phase 1 设计快照
+│   ├── design_phase2_snapshot.md # Phase 2 设计快照
+│   └── report2.md                # 本实验报告
+├── test/                         # 测试目录
+│   ├── smoke-test-1.py           # 基础功能测试
+│   └── smoke-test-2.py           # 游戏逻辑测试
+├── accounts.json                 # 账号数据文件
+└── README.md                     # 项目说明
+</code></pre><h3 id="33-运行方式">3.3 运行方式 </h3>
+<h4 id="控制台客户端">控制台客户端 </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> src
+python main.py
+</code></pre><p>启动后，用户可以选择游戏类型（gomoku/go/reversi）、棋盘大小，并通过命令行进行对战。</p>
+<h4 id="图形界面客户端">图形界面客户端 </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> src
+python main_gui.py
+</code></pre><p>启动后显示 Tkinter 图形界面，用户可以通过下拉菜单选择游戏类型，点击棋盘进行落子。</p>
+<h4 id="录像回放控制台">录像回放（控制台） </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> src
+python replay_console.py <span class="token operator">&lt;</span>replay_file.replay.json<span class="token operator">&gt;</span>
+</code></pre><h4 id="ai-自博弈测试">AI 自博弈测试 </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> src
+python reversi_ai_battle.py <span class="token number">20</span> 1v2   <span class="token comment"># AI1 vs AI2，20 局</span>
+python reversi_ai_battle.py <span class="token number">20</span> 2v3   <span class="token comment"># AI2 vs AI3，20 局</span>
+</code></pre><h3 id="34-依赖说明">3.4 依赖说明 </h3>
+<p>本项目仅使用 Python 标准库，无需安装额外依赖包：</p>
+<ul>
+<li><code>tkinter</code>：图形界面</li>
+<li><code>json</code>：数据序列化</li>
+<li><code>hashlib</code>：密码哈希</li>
+<li><code>dataclasses</code>：数据类</li>
+<li><code>abc</code>：抽象基类</li>
+<li><code>enum</code>：枚举类型</li>
+<li><code>copy</code>：深拷贝</li>
+<li><code>random</code>：随机数</li>
+<li><code>math</code>：数学运算</li>
+</ul>
+<hr>
+<h2 id="4-系统总体设计">4. 系统总体设计 </h2>
+<h3 id="41-分层架构">4.1 分层架构 </h3>
+<p>本系统采用三层架构设计，实现了表现层、服务层和领域层的清晰分离：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────────────────────────────────────────────────┐
+│                     表现层 (UI Layer)                        │
+│  ConsoleClient, GuiClient, replay_console                   │
+│  职责：用户交互、事件处理、界面显示                           │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │ 调用
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   服务层 (Service Layer)                     │
+│  ReversiAI, Accounts, GameRecorder                          │
+│  职责：AI 决策、账号管理、录像记录                            │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │ 调用
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   领域层 (Domain Layer)                      │
+│  Game (ABC), GomokuGame, GoGame, ReversiGame, Board, Cell   │
+│  职责：游戏规则、状态管理                                     │
+└─────────────────────────────────────────────────────────────┘
+</code></pre><p>该分层设计的优势：</p>
+<ul>
+<li><strong>领域层稳定</strong>：游戏规则独立于 UI 和服务，修改界面不影响核心逻辑</li>
+<li><strong>服务层可复用</strong>：AI、账号、录像模块可被不同客户端共享</li>
+<li><strong>表现层可替换</strong>：Console 和 GUI 可独立开发，共用相同的游戏接口</li>
+</ul>
+<h3 id="42-核心抽象">4.2 核心抽象 </h3>
+<h4 id="421-game-抽象基类">4.2.1 Game 抽象基类 </h4>
+<p><code>Game</code> 是整个系统的核心抽象，定义了所有棋类游戏的统一接口：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Game</span><span class="token punctuation">(</span>ABC<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        self<span class="token punctuation">.</span>_board<span class="token punctuation">:</span> Board <span class="token operator">|</span> <span class="token boolean">None</span> <span class="token operator">=</span> <span class="token boolean">None</span>
+        self<span class="token punctuation">.</span>_status<span class="token punctuation">:</span> GameStatus <span class="token operator">=</span> GameStatus<span class="token punctuation">.</span>RUNNING
+        self<span class="token punctuation">.</span>_current_player<span class="token punctuation">:</span> Player <span class="token operator">=</span> Player<span class="token punctuation">.</span>BLACK
+
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">start</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> board_size<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token boolean">None</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">play_move</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">pass_turn</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">undo</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">resign</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token boolean">None</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">save_to_file</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> path<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">load_from_file</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> path<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">get_status</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> GameStatus<span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">get_board</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> Board<span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">get_current_player</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> Player<span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">is_running</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+</code></pre><p>通过该抽象基类，客户端代码只需依赖 <code>Game</code> 接口，无需关心具体是哪种棋类游戏。</p>
+<h4 id="422-board-与-cell">4.2.2 Board 与 Cell </h4>
+<p><code>Board</code> 类提供了 N×N 方格棋盘的基础实现：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Cell</span><span class="token punctuation">(</span>Enum<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    EMPTY <span class="token operator">=</span> <span class="token string">"."</span>
+    BLACK <span class="token operator">=</span> <span class="token string">"X"</span>
+    WHITE <span class="token operator">=</span> <span class="token string">"O"</span>
+
+<span class="token keyword keyword-class">class</span> <span class="token class-name">Board</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> size<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">is_inside</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">get</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> Cell<span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">set</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> value<span class="token punctuation">:</span> Cell<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token boolean">None</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">copy</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> Board<span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">clear</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token boolean">None</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+</code></pre><p>该设计使得不同棋类游戏可以共享棋盘实现，避免代码重复。</p>
+<h4 id="423-player-与-gamestatus">4.2.3 Player 与 GameStatus </h4>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Player</span><span class="token punctuation">(</span>Enum<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    BLACK <span class="token operator">=</span> <span class="token number">1</span>
+    WHITE <span class="token operator">=</span> <span class="token number">2</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">opposite</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> Player<span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">to_cell</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> Cell<span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+<span class="token keyword keyword-class">class</span> <span class="token class-name">GameStatus</span><span class="token punctuation">(</span>Enum<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    RUNNING <span class="token operator">=</span> <span class="token number">0</span>
+    BLACK_WIN <span class="token operator">=</span> <span class="token number">1</span>
+    WHITE_WIN <span class="token operator">=</span> <span class="token number">2</span>
+    DRAW <span class="token operator">=</span> <span class="token number">3</span>
+    BLACK_RESIGNED <span class="token operator">=</span> <span class="token number">4</span>
+    WHITE_RESIGNED <span class="token operator">=</span> <span class="token number">5</span>
+</code></pre><h3 id="43-类图概述">4.3 类图概述 </h3>
+<p>系统的核心类关系可用以下结构表示：</p>
+<p><strong>继承关系：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>Game (ABC)
+├── GomokuGame      # 五子棋实现
+├── GoGame          # 围棋实现
+└── ReversiGame     # 黑白棋实现
+</code></pre><p><strong>组合关系：</strong></p>
+<ul>
+<li><code>Game</code> 组合 <code>Board</code>：每个游戏实例持有一个棋盘</li>
+<li><code>ConsoleClient</code> / <code>GuiClient</code> 组合 <code>Game</code>：客户端持有游戏实例</li>
+<li><code>ConsoleClient</code> / <code>GuiClient</code> 组合 <code>AccountRepository</code>：客户端持有账号仓库</li>
+<li><code>ConsoleClient</code> / <code>GuiClient</code> 组合 <code>GameRecorder</code>：客户端持有录像器</li>
+</ul>
+<p><strong>依赖关系：</strong></p>
+<ul>
+<li><code>GameFactory</code> 创建 <code>GomokuGame</code> / <code>GoGame</code> / <code>ReversiGame</code></li>
+<li><code>ReversiAI</code> 函数依赖 <code>ReversiGame</code> 实例</li>
+<li>客户端依赖 <code>GameFactory</code> 获取游戏实例</li>
+</ul>
+<p>详细的类图已在设计文档中给出（参见 <code>docs/design_phase1_snapshot.md</code> 和 <code>docs/design_phase2_snapshot.md</code>）。</p>
+<hr>
+<h2 id="5-关键模块与实现细节">5. 关键模块与实现细节 </h2>
+<h3 id="51-reversigame黑白棋">5.1 ReversiGame（黑白棋） </h3>
+<h4 id="511-职责">5.1.1 职责 </h4>
+<p><code>ReversiGame</code> 继承自 <code>Game</code> 抽象基类，实现标准 8×8 黑白棋规则：</p>
+<ul>
+<li>合法落子判定（必须至少翻转一颗对手棋子）</li>
+<li>8 方向翻转逻辑</li>
+<li>Pass 规则（仅当无合法落子时允许）</li>
+<li>连续双方 Pass 或棋盘满时结束</li>
+<li>按棋子数量判定胜负</li>
+</ul>
+<h4 id="512-核心接口">5.1.2 核心接口 </h4>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">ReversiGame</span><span class="token punctuation">(</span>Game<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    _DIRECTIONS <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">start</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> board_size<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+        <span class="token comment"># 初始化 8×8 棋盘，放置标准初始 4 子</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">play_move</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span>
+        <span class="token comment"># 验证合法性，放置棋子，翻转对手棋子</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">pass_turn</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span>
+        <span class="token comment"># 仅在无合法落子时允许 pass</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">get_legal_moves</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> player<span class="token punctuation">:</span> Player<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> List<span class="token punctuation">[</span>Tuple<span class="token punctuation">[</span><span class="token builtin">int</span><span class="token punctuation">,</span> <span class="token builtin">int</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+        <span class="token comment"># 返回当前玩家所有合法落子位置（供 AI 调用）</span>
+</code></pre><h4 id="513-翻转逻辑实现">5.1.3 翻转逻辑实现 </h4>
+<p><code>_find_flips</code> 方法是黑白棋的核心，计算落子后会翻转的对手棋子位置：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-def">def</span> <span class="token function">_find_flips</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> player<span class="token punctuation">:</span> Player<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> List<span class="token punctuation">[</span>Tuple<span class="token punctuation">[</span><span class="token builtin">int</span><span class="token punctuation">,</span> <span class="token builtin">int</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+    flips <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+    player_cell <span class="token operator">=</span> player<span class="token punctuation">.</span>to_cell<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    opponent_cell <span class="token operator">=</span> player<span class="token punctuation">.</span>opposite<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>to_cell<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token keyword keyword-for">for</span> dx<span class="token punctuation">,</span> dy <span class="token keyword keyword-in">in</span> self<span class="token punctuation">.</span>_DIRECTIONS<span class="token punctuation">:</span>
+        nx<span class="token punctuation">,</span> ny <span class="token operator">=</span> x <span class="token operator">+</span> dx<span class="token punctuation">,</span> y <span class="token operator">+</span> dy
+        line <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+
+        <span class="token comment"># 沿方向搜索对手棋子</span>
+        <span class="token keyword keyword-while">while</span> self<span class="token punctuation">.</span>_board<span class="token punctuation">.</span>is_inside<span class="token punctuation">(</span>nx<span class="token punctuation">,</span> ny<span class="token punctuation">)</span> <span class="token keyword keyword-and">and</span> self<span class="token punctuation">.</span>_board<span class="token punctuation">.</span>get<span class="token punctuation">(</span>nx<span class="token punctuation">,</span> ny<span class="token punctuation">)</span> <span class="token operator">==</span> opponent_cell<span class="token punctuation">:</span>
+            line<span class="token punctuation">.</span>append<span class="token punctuation">(</span><span class="token punctuation">(</span>nx<span class="token punctuation">,</span> ny<span class="token punctuation">)</span><span class="token punctuation">)</span>
+            nx <span class="token operator">+=</span> dx
+            ny <span class="token operator">+=</span> dy
+
+        <span class="token comment"># 如果找到己方棋子封闭，则该方向的对手棋子都可翻转</span>
+        <span class="token keyword keyword-if">if</span> line <span class="token keyword keyword-and">and</span> self<span class="token punctuation">.</span>_board<span class="token punctuation">.</span>is_inside<span class="token punctuation">(</span>nx<span class="token punctuation">,</span> ny<span class="token punctuation">)</span> <span class="token keyword keyword-and">and</span> self<span class="token punctuation">.</span>_board<span class="token punctuation">.</span>get<span class="token punctuation">(</span>nx<span class="token punctuation">,</span> ny<span class="token punctuation">)</span> <span class="token operator">==</span> player_cell<span class="token punctuation">:</span>
+            flips<span class="token punctuation">.</span>extend<span class="token punctuation">(</span>line<span class="token punctuation">)</span>
+
+    <span class="token keyword keyword-return">return</span> flips
+</code></pre><h4 id="514-悔棋实现">5.1.4 悔棋实现 </h4>
+<p><code>ReversiGame</code> 使用完整状态快照实现悔棋，因为一步落子可能翻转多个棋子：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token decorator annotation punctuation">@dataclass</span>
+<span class="token keyword keyword-class">class</span> <span class="token class-name">ReversiSnapshot</span><span class="token punctuation">:</span>
+    board<span class="token punctuation">:</span> Board
+    current_player<span class="token punctuation">:</span> Player
+    status<span class="token punctuation">:</span> GameStatus
+    consecutive_no_move_passes<span class="token punctuation">:</span> <span class="token builtin">int</span>
+
+<span class="token keyword keyword-def">def</span> <span class="token function">undo</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-if">if</span> <span class="token keyword keyword-not">not</span> self<span class="token punctuation">.</span>_history<span class="token punctuation">:</span>
+        <span class="token keyword keyword-return">return</span> <span class="token boolean">False</span>
+    snap <span class="token operator">=</span> self<span class="token punctuation">.</span>_history<span class="token punctuation">.</span>pop<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>_board <span class="token operator">=</span> snap<span class="token punctuation">.</span>board
+    self<span class="token punctuation">.</span>_current_player <span class="token operator">=</span> snap<span class="token punctuation">.</span>current_player
+    self<span class="token punctuation">.</span>_status <span class="token operator">=</span> snap<span class="token punctuation">.</span>status
+    self<span class="token punctuation">.</span>_consecutive_no_move_passes <span class="token operator">=</span> snap<span class="token punctuation">.</span>consecutive_no_move_passes
+    <span class="token keyword keyword-return">return</span> <span class="token boolean">True</span>
+</code></pre><h3 id="52-reversiaiai-策略">5.2 ReversiAI（AI 策略） </h3>
+<h4 id="521-设计目标">5.2.1 设计目标 </h4>
+<p>实现三个级别的 AI，满足"至少两个级别"的要求，且强弱关系明确可验证。</p>
+<h4 id="522-ai1随机策略">5.2.2 AI1：随机策略 </h4>
+<p>最简单的 AI，随机选择一个合法落子位置：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-def">def</span> <span class="token function">choose_random_move</span><span class="token punctuation">(</span>game<span class="token punctuation">:</span> ReversiGame<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">tuple</span><span class="token punctuation">[</span><span class="token builtin">int</span><span class="token punctuation">,</span> <span class="token builtin">int</span><span class="token punctuation">]</span> <span class="token operator">|</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+    legal_moves <span class="token operator">=</span> game<span class="token punctuation">.</span>get_legal_moves<span class="token punctuation">(</span>game<span class="token punctuation">.</span>get_current_player<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-return">return</span> choice<span class="token punctuation">(</span>legal_moves<span class="token punctuation">)</span> <span class="token keyword keyword-if">if</span> legal_moves <span class="token keyword keyword-else">else</span> <span class="token boolean">None</span>
+</code></pre><p>该策略作为基线，用于与更高级 AI 对比。</p>
+<h4 id="523-ai2位置权重策略">5.2.3 AI2：位置权重策略 </h4>
+<p>基于位置权重的静态评估策略。核心思想是角落价值极高，X-squares（角落斜对角）价值极低：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code>POSITION_WEIGHTS <span class="token operator">=</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">[</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span>  <span class="token number">5</span><span class="token punctuation">,</span>  <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">20</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">50</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">50</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span> <span class="token number">10</span><span class="token punctuation">,</span>  <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span>  <span class="token number">10</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span>  <span class="token number">5</span><span class="token punctuation">,</span>  <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span>   <span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span>  <span class="token number">5</span><span class="token punctuation">,</span>  <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span>   <span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span> <span class="token number">10</span><span class="token punctuation">,</span>  <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token number">1</span><span class="token punctuation">,</span>  <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span>  <span class="token number">10</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">20</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">50</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">50</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token punctuation">[</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span>  <span class="token number">5</span><span class="token punctuation">,</span>  <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span>
+
+<span class="token keyword keyword-def">def</span> <span class="token function">choose_weighted_move</span><span class="token punctuation">(</span>game<span class="token punctuation">:</span> ReversiGame<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">tuple</span><span class="token punctuation">[</span><span class="token builtin">int</span><span class="token punctuation">,</span> <span class="token builtin">int</span><span class="token punctuation">]</span> <span class="token operator">|</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+    <span class="token comment"># 对每个合法落子模拟执行，计算位置权重得分，选择最高分</span>
+</code></pre><h4 id="524-ai3蒙特卡洛树搜索mcts">5.2.4 AI3：蒙特卡洛树搜索（MCTS） </h4>
+<p>实现完整的 MCTS 算法，包含四个阶段：</p>
+<ol>
+<li>
+<p><strong>Selection（选择）</strong>：从根节点出发，用 UCB1 公式选择子节点<br>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>U</mi><mi>C</mi><mi>B</mi><mn>1</mn><mo>=</mo><mfrac><msub><mi>W</mi><mi>i</mi></msub><msub><mi>N</mi><mi>i</mi></msub></mfrac><mo>+</mo><mi>c</mi><msqrt><mfrac><mrow><mi>ln</mi><mo>⁡</mo><msub><mi>N</mi><mrow><mi>p</mi><mi>a</mi><mi>r</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub></mrow><msub><mi>N</mi><mi>i</mi></msub></mfrac></msqrt></mrow><annotation encoding="application/x-tex">UCB1 = \frac{W_i}{N_i} + c \sqrt{\frac{\ln N_{parent}}{N_i}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mord mathnormal" style="margin-right:0.05017em;">CB</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.44em;vertical-align:-0.8384em;"></span><span class="mord mathnormal">c</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6016em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">re</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.5616em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="2.48em" viewBox="0 0 400000 2592" preserveAspectRatio="xMinYMin slice"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8384em;"><span></span></span></span></span></span></span></span></span></span></p>
+</li>
+<li>
+<p><strong>Expansion（扩展）</strong>：对未完全展开的节点添加新子节点</p>
+</li>
+<li>
+<p><strong>Simulation（模拟）</strong>：从新节点进行随机走子直到游戏结束</p>
+</li>
+<li>
+<p><strong>Backpropagation（回传）</strong>：将模拟结果回传更新路径上所有节点</p>
+</li>
+</ol>
+<p>关键实现：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">MCTSNode</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> game_state<span class="token punctuation">,</span> parent<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">,</span> move<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        self<span class="token punctuation">.</span>game_state <span class="token operator">=</span> game_state
+        self<span class="token punctuation">.</span>parent <span class="token operator">=</span> parent
+        self<span class="token punctuation">.</span>move <span class="token operator">=</span> move
+        self<span class="token punctuation">.</span>children <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+        self<span class="token punctuation">.</span>visits <span class="token operator">=</span> <span class="token number">0</span>
+        self<span class="token punctuation">.</span>wins <span class="token operator">=</span> <span class="token number">0.0</span>
+        self<span class="token punctuation">.</span>untried_moves <span class="token operator">=</span> <span class="token builtin">list</span><span class="token punctuation">(</span>game_state<span class="token punctuation">.</span>get_legal_moves<span class="token punctuation">(</span>game_state<span class="token punctuation">.</span>get_current_player<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">ucb1_score</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> exploration_constant<span class="token operator">=</span><span class="token number">1.414</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">float</span><span class="token punctuation">:</span>
+        <span class="token keyword keyword-if">if</span> self<span class="token punctuation">.</span>visits <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
+            <span class="token keyword keyword-return">return</span> <span class="token builtin">float</span><span class="token punctuation">(</span><span class="token string">"inf"</span><span class="token punctuation">)</span>
+        exploitation <span class="token operator">=</span> self<span class="token punctuation">.</span>wins <span class="token operator">/</span> self<span class="token punctuation">.</span>visits
+        exploration <span class="token operator">=</span> exploration_constant <span class="token operator">*</span> math<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span>math<span class="token punctuation">.</span>log<span class="token punctuation">(</span>self<span class="token punctuation">.</span>parent<span class="token punctuation">.</span>visits<span class="token punctuation">)</span> <span class="token operator">/</span> self<span class="token punctuation">.</span>visits<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> exploitation <span class="token operator">+</span> exploration
+
+<span class="token keyword keyword-def">def</span> <span class="token function">choose_mcts_move</span><span class="token punctuation">(</span>game<span class="token punctuation">,</span> num_simulations<span class="token operator">=</span><span class="token number">200</span><span class="token punctuation">,</span> max_depth<span class="token operator">=</span><span class="token number">60</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    root <span class="token operator">=</span> MCTSNode<span class="token punctuation">(</span>copy<span class="token punctuation">.</span>deepcopy<span class="token punctuation">(</span>game<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-for">for</span> _ <span class="token keyword keyword-in">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>num_simulations<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token comment"># Selection → Expansion → Simulation → Backpropagation</span>
+        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-return">return</span> <span class="token builtin">max</span><span class="token punctuation">(</span>root<span class="token punctuation">.</span>children<span class="token punctuation">,</span> key<span class="token operator">=</span><span class="token keyword keyword-lambda">lambda</span> c<span class="token punctuation">:</span> c<span class="token punctuation">.</span>visits<span class="token punctuation">)</span><span class="token punctuation">.</span>move
+</code></pre><h4 id="525-ai-策略对比">5.2.5 AI 策略对比 </h4>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>策略名称</th>
+<th>时间复杂度</th>
+<th>空间复杂度</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI1</td>
+<td>Random</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>简单快速，作为基线</td>
+</tr>
+<tr>
+<td>AI2</td>
+<td>Positional</td>
+<td>O(n×m)</td>
+<td>O(m)</td>
+<td>利用领域知识，中等强度</td>
+</tr>
+<tr>
+<td>AI3</td>
+<td>MCTS</td>
+<td>O(s×d)</td>
+<td>O(s)</td>
+<td>通用强化学习方法，最强</td>
+</tr>
+</tbody>
+</table>
+<p>其中 n 为合法落子数，m 为棋盘格子数，s 为模拟次数，d 为模拟深度。</p>
+<h3 id="53-accounts账号系统">5.3 Accounts（账号系统） </h3>
+<h4 id="531-职责">5.3.1 职责 </h4>
+<p>账号系统提供用户注册、登录、游客模式和战绩统计功能，与游戏逻辑完全解耦。</p>
+<h4 id="532-useraccount-模型">5.3.2 UserAccount 模型 </h4>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token decorator annotation punctuation">@dataclass</span>
+<span class="token keyword keyword-class">class</span> <span class="token class-name">UserAccount</span><span class="token punctuation">:</span>
+    username<span class="token punctuation">:</span> <span class="token builtin">str</span>           <span class="token comment"># 唯一用户名</span>
+    password_hash<span class="token punctuation">:</span> <span class="token builtin">str</span>      <span class="token comment"># SHA-256 哈希后的密码</span>
+    total_games<span class="token punctuation">:</span> <span class="token builtin">int</span> <span class="token operator">=</span> <span class="token number">0</span>    <span class="token comment"># 总对局数</span>
+    wins<span class="token punctuation">:</span> <span class="token builtin">int</span> <span class="token operator">=</span> <span class="token number">0</span>           <span class="token comment"># 胜场数</span>
+
+    <span class="token decorator annotation punctuation">@property</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">win_rate</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">float</span><span class="token punctuation">:</span>
+        <span class="token keyword keyword-if">if</span> self<span class="token punctuation">.</span>total_games <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
+            <span class="token keyword keyword-return">return</span> <span class="token number">0.0</span>
+        <span class="token keyword keyword-return">return</span> <span class="token punctuation">(</span>self<span class="token punctuation">.</span>wins <span class="token operator">/</span> self<span class="token punctuation">.</span>total_games<span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token number">100.0</span>
+</code></pre><h4 id="533-密码安全">5.3.3 密码安全 </h4>
+<p>使用 SHA-256 单向哈希存储密码，防止明文泄露：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-def">def</span> <span class="token function">hash_password</span><span class="token punctuation">(</span>password<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">str</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-return">return</span> hashlib<span class="token punctuation">.</span>sha256<span class="token punctuation">(</span>password<span class="token punctuation">.</span>encode<span class="token punctuation">(</span><span class="token string">"utf-8"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>hexdigest<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token keyword keyword-def">def</span> <span class="token function">verify_password</span><span class="token punctuation">(</span>password<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">,</span> password_hash<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-return">return</span> hash_password<span class="token punctuation">(</span>password<span class="token punctuation">)</span> <span class="token operator">==</span> password_hash
+</code></pre><h4 id="534-accountrepository">5.3.4 AccountRepository </h4>
+<p><code>AccountRepository</code> 采用 Repository 模式封装账号的增删改查和持久化：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">AccountRepository</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">__init__</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> path<span class="token punctuation">:</span> <span class="token builtin">str</span> <span class="token operator">=</span> <span class="token string">"accounts.json"</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        self<span class="token punctuation">.</span>_path <span class="token operator">=</span> path
+        self<span class="token punctuation">.</span>_accounts<span class="token punctuation">:</span> Dict<span class="token punctuation">[</span><span class="token builtin">str</span><span class="token punctuation">,</span> UserAccount<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">}</span>
+        self<span class="token punctuation">.</span>_load_from_disk<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">register</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> username<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">,</span> password<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> UserAccount <span class="token operator">|</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+        <span class="token comment"># 注册新用户，用户名不能重复</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">authenticate</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> username<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">,</span> password<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> UserAccount <span class="token operator">|</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+        <span class="token comment"># 验证登录，密码正确返回用户对象</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">record_result</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> username<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">,</span> is_win<span class="token punctuation">:</span> <span class="token builtin">bool</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+        <span class="token comment"># 记录对局结果，更新战绩并持久化</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">get_user</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> username<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> UserAccount <span class="token operator">|</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+        <span class="token comment"># 查询用户信息</span>
+</code></pre><h4 id="535-持久化格式">5.3.5 持久化格式 </h4>
+<p>账号数据以 JSON 格式存储在 <code>accounts.json</code>：</p>
+<pre data-role="codeBlock" data-info="json" class="language-json json"><code><span class="token punctuation">{</span>
+  <span class="token property">"alice"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"username"</span><span class="token operator">:</span> <span class="token string">"alice"</span><span class="token punctuation">,</span>
+    <span class="token property">"password_hash"</span><span class="token operator">:</span> <span class="token string">"5e884898da28047d..."</span><span class="token punctuation">,</span>
+    <span class="token property">"total_games"</span><span class="token operator">:</span> <span class="token number">10</span><span class="token punctuation">,</span>
+    <span class="token property">"wins"</span><span class="token operator">:</span> <span class="token number">7</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><h3 id="54-gamerecorder录像系统">5.4 GameRecorder（录像系统） </h3>
+<h4 id="541-职责">5.4.1 职责 </h4>
+<p><code>GameRecorder</code> 记录完整的对局过程，支持保存和回放。</p>
+<h4 id="542-moverecord-结构">5.4.2 MoveRecord 结构 </h4>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token decorator annotation punctuation">@dataclass</span>
+<span class="token keyword keyword-class">class</span> <span class="token class-name">MoveRecord</span><span class="token punctuation">:</span>
+    game_type<span class="token punctuation">:</span> <span class="token builtin">str</span>      <span class="token comment"># "gomoku", "go", "reversi"</span>
+    player<span class="token punctuation">:</span> <span class="token builtin">str</span>         <span class="token comment"># "black" or "white"</span>
+    action<span class="token punctuation">:</span> <span class="token builtin">str</span>         <span class="token comment"># "move", "pass", "resign"</span>
+    x<span class="token punctuation">:</span> <span class="token builtin">int</span> <span class="token operator">|</span> <span class="token boolean">None</span>       <span class="token comment"># 落子 x 坐标</span>
+    y<span class="token punctuation">:</span> <span class="token builtin">int</span> <span class="token operator">|</span> <span class="token boolean">None</span>       <span class="token comment"># 落子 y 坐标</span>
+    move_index<span class="token punctuation">:</span> <span class="token builtin">int</span>     <span class="token comment"># 本局第几步</span>
+</code></pre><h4 id="543-核心接口">5.4.3 核心接口 </h4>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">GameRecorder</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">start_new_game</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> game_type<span class="token punctuation">,</span> board_size<span class="token punctuation">,</span> black_username<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">,</span> white_username<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token comment"># 初始化新录像，记录元数据</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">record_move</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> player<span class="token punctuation">:</span> Player<span class="token punctuation">,</span> action<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">,</span> x<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">,</span> y<span class="token operator">=</span><span class="token boolean">None</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token comment"># 记录一步操作</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">save_to_file</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> path<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span>
+        <span class="token comment"># 保存为 JSON 文件</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">get_moves</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">list</span><span class="token punctuation">[</span>MoveRecord<span class="token punctuation">]</span><span class="token punctuation">:</span>
+        <span class="token comment"># 获取已记录的步骤</span>
+</code></pre><h4 id="544-录像-json-格式">5.4.4 录像 JSON 格式 </h4>
+<pre data-role="codeBlock" data-info="json" class="language-json json"><code><span class="token punctuation">{</span>
+  <span class="token property">"game_type"</span><span class="token operator">:</span> <span class="token string">"reversi"</span><span class="token punctuation">,</span>
+  <span class="token property">"board_size"</span><span class="token operator">:</span> <span class="token number">8</span><span class="token punctuation">,</span>
+  <span class="token property">"black_username"</span><span class="token operator">:</span> <span class="token string">"alice"</span><span class="token punctuation">,</span>
+  <span class="token property">"white_username"</span><span class="token operator">:</span> <span class="token string">"bob"</span><span class="token punctuation">,</span>
+  <span class="token property">"moves"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">{</span><span class="token property">"game_type"</span><span class="token operator">:</span> <span class="token string">"reversi"</span><span class="token punctuation">,</span> <span class="token property">"player"</span><span class="token operator">:</span> <span class="token string">"black"</span><span class="token punctuation">,</span> <span class="token property">"action"</span><span class="token operator">:</span> <span class="token string">"move"</span><span class="token punctuation">,</span> <span class="token property">"x"</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token property">"y"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token property">"move_index"</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span><span class="token property">"game_type"</span><span class="token operator">:</span> <span class="token string">"reversi"</span><span class="token punctuation">,</span> <span class="token property">"player"</span><span class="token operator">:</span> <span class="token string">"white"</span><span class="token punctuation">,</span> <span class="token property">"action"</span><span class="token operator">:</span> <span class="token string">"move"</span><span class="token punctuation">,</span> <span class="token property">"x"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token property">"y"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token property">"move_index"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span><span class="token property">"game_type"</span><span class="token operator">:</span> <span class="token string">"reversi"</span><span class="token punctuation">,</span> <span class="token property">"player"</span><span class="token operator">:</span> <span class="token string">"black"</span><span class="token punctuation">,</span> <span class="token property">"action"</span><span class="token operator">:</span> <span class="token string">"pass"</span><span class="token punctuation">,</span> <span class="token property">"x"</span><span class="token operator">:</span> <span class="token null keyword">null</span><span class="token punctuation">,</span> <span class="token property">"y"</span><span class="token operator">:</span> <span class="token null keyword">null</span><span class="token punctuation">,</span> <span class="token property">"move_index"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">}</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><h3 id="55-consoleclient-扩展">5.5 ConsoleClient 扩展 </h3>
+<h4 id="551-第二阶段扩展内容">5.5.1 第二阶段扩展内容 </h4>
+<table>
+<thead>
+<tr>
+<th>新增组件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_black_controller</code> / <code>_white_controller</code></td>
+<td>控制器类型（human/ai1/ai2/ai3）</td>
+</tr>
+<tr>
+<td><code>_recorder: GameRecorder</code></td>
+<td>录像记录器</td>
+</tr>
+<tr>
+<td><code>_accounts: AccountRepository</code></td>
+<td>账号仓库</td>
+</tr>
+<tr>
+<td><code>_black_user</code> / <code>_white_user</code></td>
+<td>当前对局玩家账号</td>
+</tr>
+</tbody>
+</table>
+<h4 id="552-控制器选择流程">5.5.2 控制器选择流程 </h4>
+<p>对于黑白棋，用户可以选择每方的控制器：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-def">def</span> <span class="token function">_get_controller_settings</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"Select controllers for each player:"</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"  human - Human player"</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"  ai1   - Level 1 AI (random moves)"</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"  ai2   - Level 2 AI (positional strategy)"</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"  ai3   - Level 3 AI (MCTS, strongest)"</span><span class="token punctuation">)</span>
+    <span class="token comment"># 分别为 Black 和 White 读取控制器设置</span>
+</code></pre><h4 id="553-ai-自动回合">5.5.3 AI 自动回合 </h4>
+<p>当轮到 AI 控制的玩家时，自动执行 AI 决策：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-def">def</span> <span class="token function">_execute_ai_turn</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    controller <span class="token operator">=</span> self<span class="token punctuation">.</span>_get_current_controller<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-if">if</span> controller <span class="token operator">==</span> self<span class="token punctuation">.</span>CONTROLLER_AI3<span class="token punctuation">:</span>
+        move <span class="token operator">=</span> choose_mcts_move<span class="token punctuation">(</span>self<span class="token punctuation">.</span>_game<span class="token punctuation">)</span>
+    <span class="token keyword keyword-elif">elif</span> controller <span class="token operator">==</span> self<span class="token punctuation">.</span>CONTROLLER_AI2<span class="token punctuation">:</span>
+        move <span class="token operator">=</span> choose_weighted_move<span class="token punctuation">(</span>self<span class="token punctuation">.</span>_game<span class="token punctuation">)</span>
+    <span class="token keyword keyword-else">else</span><span class="token punctuation">:</span>
+        move <span class="token operator">=</span> choose_random_move<span class="token punctuation">(</span>self<span class="token punctuation">.</span>_game<span class="token punctuation">)</span>
+
+    <span class="token keyword keyword-if">if</span> move<span class="token punctuation">:</span>
+        self<span class="token punctuation">.</span>_game<span class="token punctuation">.</span>play_move<span class="token punctuation">(</span>move<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> move<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        self<span class="token punctuation">.</span>_recorder<span class="token punctuation">.</span>record_move<span class="token punctuation">(</span>current<span class="token punctuation">,</span> <span class="token string">"move"</span><span class="token punctuation">,</span> move<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> move<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+</code></pre><h4 id="554-登录注册游客流程">5.5.4 登录/注册/游客流程 </h4>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-def">def</span> <span class="token function">_login_or_register_player</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> role<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Select for </span><span class="token interpolation"><span class="token punctuation">{</span>role<span class="token punctuation">}</span></span><span class="token string">:"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"  [1] Login with existing account"</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"  [2] Register new account"</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string">"  [3] Play as guest (no stats tracking)"</span><span class="token punctuation">)</span>
+    <span class="token comment"># 根据用户选择执行登录、注册或游客模式</span>
+</code></pre><h3 id="56-guiclient-扩展">5.6 GuiClient 扩展 </h3>
+<h4 id="561-新增-ui-组件">5.6.1 新增 UI 组件 </h4>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controller Combobox (×2)</td>
+<td>选择 Black/White 控制器</td>
+</tr>
+<tr>
+<td>Player Info Labels</td>
+<td>显示玩家用户名和战绩</td>
+</tr>
+<tr>
+<td>Replay Button</td>
+<td>加载回放文件</td>
+</tr>
+<tr>
+<td>Next / Exit Replay Buttons</td>
+<td>回放控制</td>
+</tr>
+</tbody>
+</table>
+<h4 id="562-ai-回合调度">5.6.2 AI 回合调度 </h4>
+<p>使用 <code>Tkinter.after()</code> 异步调度 AI 计算，避免界面冻结：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code>AI_DELAY_MS <span class="token operator">=</span> <span class="token number">300</span>  <span class="token comment"># 毫秒延迟，提供视觉反馈</span>
+
+<span class="token keyword keyword-def">def</span> <span class="token function">_execute_ai_turn</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword keyword-if">if</span> self<span class="token punctuation">.</span>_ai_thinking<span class="token punctuation">:</span>  <span class="token comment"># 防止重入</span>
+        <span class="token keyword keyword-return">return</span>
+    self<span class="token punctuation">.</span>_ai_thinking <span class="token operator">=</span> <span class="token boolean">True</span>
+    <span class="token keyword keyword-try">try</span><span class="token punctuation">:</span>
+        <span class="token comment"># 获取 AI 决策并执行</span>
+        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+        <span class="token comment"># 如果下一位仍是 AI，继续调度</span>
+        <span class="token keyword keyword-if">if</span> self<span class="token punctuation">.</span>_game<span class="token punctuation">.</span>is_running<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-and">and</span> self<span class="token punctuation">.</span>_is_current_player_ai<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            self<span class="token punctuation">.</span>_root<span class="token punctuation">.</span>after<span class="token punctuation">(</span>self<span class="token punctuation">.</span>AI_DELAY_MS<span class="token punctuation">,</span> self<span class="token punctuation">.</span>_execute_ai_turn<span class="token punctuation">)</span>
+    <span class="token keyword keyword-finally">finally</span><span class="token punctuation">:</span>
+        self<span class="token punctuation">.</span>_ai_thinking <span class="token operator">=</span> <span class="token boolean">False</span>
+</code></pre><h4 id="563-回放模式状态机">5.6.3 回放模式状态机 </h4>
+<p>GUI 支持两种模式：正常游戏模式和回放模式。进入回放模式时：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-def">def</span> <span class="token function">_enter_replay_mode</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> replay_data<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    self<span class="token punctuation">.</span>_replay_mode <span class="token operator">=</span> <span class="token boolean">True</span>
+    self<span class="token punctuation">.</span>_replay_data <span class="token operator">=</span> replay_data
+    self<span class="token punctuation">.</span>_replay_index <span class="token operator">=</span> <span class="token number">0</span>
+
+    <span class="token comment"># 禁用正常游戏按钮</span>
+    self<span class="token punctuation">.</span>_set_game_buttons_state<span class="token punctuation">(</span><span class="token string">"disabled"</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># 显示回放控制按钮</span>
+    self<span class="token punctuation">.</span>_replay_next_btn<span class="token punctuation">.</span>pack<span class="token punctuation">(</span>pady<span class="token operator">=</span><span class="token number">3</span><span class="token punctuation">)</span>
+    self<span class="token punctuation">.</span>_replay_exit_btn<span class="token punctuation">.</span>pack<span class="token punctuation">(</span>pady<span class="token operator">=</span><span class="token number">3</span><span class="token punctuation">)</span>
+
+<span class="token keyword keyword-def">def</span> <span class="token function">_apply_next_replay_move</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># 应用下一步录像操作</span>
+    move <span class="token operator">=</span> self<span class="token punctuation">.</span>_replay_data<span class="token punctuation">[</span><span class="token string">"moves"</span><span class="token punctuation">]</span><span class="token punctuation">[</span>self<span class="token punctuation">.</span>_replay_index<span class="token punctuation">]</span>
+    <span class="token comment"># 根据 action 类型执行 play_move / pass_turn / resign</span>
+
+<span class="token keyword keyword-def">def</span> <span class="token function">_exit_replay_mode</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># 清理回放状态，恢复正常模式</span>
+    self<span class="token punctuation">.</span>_replay_mode <span class="token operator">=</span> <span class="token boolean">False</span>
+    self<span class="token punctuation">.</span>_replay_data <span class="token operator">=</span> <span class="token boolean">None</span>
+</code></pre><h4 id="564-代码规模说明">5.6.4 代码规模说明 </h4>
+<p><code>GuiClient.py</code> 达到约 1000 行代码，主要原因：</p>
+<ol>
+<li>同时承载三种棋的 UI 逻辑</li>
+<li>集成账号、AI 调度、录制、回放等功能</li>
+<li>Tkinter 缺少高层抽象，布局和事件代码较冗长</li>
+</ol>
+<p>这是在时间约束下的合理权衡，核心逻辑（ReversiAI、Accounts、GameRecorder）已经独立分离。</p>
+<hr>
+<h2 id="6-设计模式与面向对象原则体现">6. 设计模式与面向对象原则体现 </h2>
+<h3 id="61-factory-模式gamefactory">6.1 Factory 模式（GameFactory） </h3>
+<p><code>GameFactory</code> 提供统一的游戏实例创建入口：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">GameFactory</span><span class="token punctuation">:</span>
+    <span class="token decorator annotation punctuation">@staticmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">create_game</span><span class="token punctuation">(</span>game_type<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> Game <span class="token operator">|</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+        <span class="token keyword keyword-if">if</span> game_type <span class="token operator">==</span> <span class="token string">"gomoku"</span><span class="token punctuation">:</span>
+            <span class="token keyword keyword-return">return</span> GomokuGame<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-elif">elif</span> game_type <span class="token operator">==</span> <span class="token string">"go"</span><span class="token punctuation">:</span>
+            <span class="token keyword keyword-return">return</span> GoGame<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-elif">elif</span> game_type <span class="token operator">==</span> <span class="token string">"reversi"</span><span class="token punctuation">:</span>
+            <span class="token keyword keyword-return">return</span> ReversiGame<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token boolean">None</span>
+
+    <span class="token decorator annotation punctuation">@staticmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">get_supported_games</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">list</span><span class="token punctuation">[</span><span class="token builtin">str</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+        <span class="token keyword keyword-return">return</span> <span class="token punctuation">[</span><span class="token string">"gomoku"</span><span class="token punctuation">,</span> <span class="token string">"go"</span><span class="token punctuation">,</span> <span class="token string">"reversi"</span><span class="token punctuation">]</span>
+</code></pre><p><strong>优点：</strong></p>
+<ul>
+<li>客户端无需知道具体游戏类名</li>
+<li>新增游戏类型只需修改 Factory，不影响客户端</li>
+<li><code>get_supported_games()</code> 提供单一真实来源</li>
+</ul>
+<h3 id="62-strategy-风格的-ai-选择">6.2 Strategy 风格的 AI 选择 </h3>
+<p>AI 策略选择通过 controller 字符串映射到策略函数：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-if">if</span> controller <span class="token operator">==</span> self<span class="token punctuation">.</span>CONTROLLER_AI3<span class="token punctuation">:</span>
+    move <span class="token operator">=</span> choose_mcts_move<span class="token punctuation">(</span>self<span class="token punctuation">.</span>_game<span class="token punctuation">)</span>
+<span class="token keyword keyword-elif">elif</span> controller <span class="token operator">==</span> self<span class="token punctuation">.</span>CONTROLLER_AI2<span class="token punctuation">:</span>
+    move <span class="token operator">=</span> choose_weighted_move<span class="token punctuation">(</span>self<span class="token punctuation">.</span>_game<span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span><span class="token punctuation">:</span>
+    move <span class="token operator">=</span> choose_random_move<span class="token punctuation">(</span>self<span class="token punctuation">.</span>_game<span class="token punctuation">)</span>
+</code></pre><p><strong>特点：</strong></p>
+<ul>
+<li>AI 函数是无状态的纯函数，易于测试</li>
+<li>可独立替换或新增策略</li>
+<li>Game 类不知道 AI 的存在，实现解耦</li>
+</ul>
+<h3 id="63-repository-模式accountrepository">6.3 Repository 模式（AccountRepository） </h3>
+<p><code>AccountRepository</code> 封装了账号数据的存取逻辑：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>Client ──► AccountRepository ──► accounts.json
+              │
+              ├── register()
+              ├── authenticate()
+              ├── record_result()
+              └── get_user()
+</code></pre><p><strong>优点：</strong></p>
+<ul>
+<li>持久化细节对客户端透明</li>
+<li>单一入口管理账号状态</li>
+<li>易于单元测试（可使用临时文件路径）</li>
+<li>未来可替换为数据库存储</li>
+</ul>
+<h3 id="64-模板方法模式game-abc">6.4 模板方法模式（Game ABC） </h3>
+<p><code>Game</code> 抽象基类定义了游戏的骨架方法，具体游戏实现细节：</p>
+<pre data-role="codeBlock" data-info="python" class="language-python python"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Game</span><span class="token punctuation">(</span>ABC<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">start</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> board_size<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token boolean">None</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token decorator annotation punctuation">@abstractmethod</span>
+    <span class="token keyword keyword-def">def</span> <span class="token function">play_move</span><span class="token punctuation">(</span>self<span class="token punctuation">,</span> x<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-def">def</span> <span class="token function">is_running</span><span class="token punctuation">(</span>self<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">bool</span><span class="token punctuation">:</span>  <span class="token comment"># 模板方法</span>
+        <span class="token keyword keyword-return">return</span> self<span class="token punctuation">.</span>_status <span class="token operator">==</span> GameStatus<span class="token punctuation">.</span>RUNNING
+</code></pre><h3 id="65-单一职责原则srp">6.5 单一职责原则（SRP） </h3>
+<p>系统中每个类都有明确的单一职责：</p>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Board</code></td>
+<td>棋盘数据存储和访问</td>
+</tr>
+<tr>
+<td><code>ReversiGame</code></td>
+<td>黑白棋规则实现</td>
+</tr>
+<tr>
+<td><code>ReversiAI</code></td>
+<td>AI 决策算法</td>
+</tr>
+<tr>
+<td><code>AccountRepository</code></td>
+<td>账号管理和持久化</td>
+</tr>
+<tr>
+<td><code>GameRecorder</code></td>
+<td>录像记录</td>
+</tr>
+<tr>
+<td><code>GuiClient</code></td>
+<td>图形界面交互</td>
+</tr>
+</tbody>
+</table>
+<h3 id="66-依赖倒置原则dip">6.6 依赖倒置原则（DIP） </h3>
+<p>高层模块依赖抽象，不依赖具体实现：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────┐         ┌─────────────────┐
+│  ConsoleClient  │─────────│  Game (ABC)     │
+│  GuiClient      │         └────────┬────────┘
+└─────────────────┘                  │
+                                     │ 实现
+                          ┌──────────┴──────────┐
+                          │                     │
+                    ┌─────┴─────┐         ┌─────┴─────┐
+                    │GomokuGame │         │ReversiGame│
+                    └───────────┘         └───────────┘
+</code></pre><p>客户端代码不需要 import 具体的游戏实现类。</p>
+<h3 id="67-开闭原则ocp">6.7 开闭原则（OCP） </h3>
+<p>系统对扩展开放，对修改关闭：</p>
+<ul>
+<li>新增游戏类型：只需实现 <code>Game</code> 接口，在 <code>GameFactory</code> 注册</li>
+<li>新增 AI 级别：只需添加新的策略函数</li>
+<li>新增存储后端：只需实现新的 Repository 类</li>
+</ul>
+<hr>
+<h2 id="7-实验步骤与测试结果">7. 实验步骤与测试结果 </h2>
+<h3 id="71-功能测试">7.1 功能测试 </h3>
+<h4 id="711-各对战模式测试">7.1.1 各对战模式测试 </h4>
+<table>
+<thead>
+<tr>
+<th>测试场景</th>
+<th>界面</th>
+<th>测试内容</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human vs Human</td>
+<td>Console</td>
+<td>双人轮流落子直到分出胜负</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>Human vs AI2</td>
+<td>Console</td>
+<td>人类对战位置权重 AI</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>AI1 vs AI3</td>
+<td>Console</td>
+<td>随机 AI 对战 MCTS AI</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>Human vs Human</td>
+<td>GUI</td>
+<td>点击棋盘落子，按钮操作</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>Human vs AI3</td>
+<td>GUI</td>
+<td>AI 自动落子，界面不冻结</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>AI2 vs AI3</td>
+<td>GUI</td>
+<td>全自动对局，可观看过程</td>
+<td>✅ 通过</td>
+</tr>
+</tbody>
+</table>
+<h4 id="712-账号功能测试">7.1.2 账号功能测试 </h4>
+<table>
+<thead>
+<tr>
+<th>测试场景</th>
+<th>操作</th>
+<th>预期结果</th>
+<th>实际结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新用户注册</td>
+<td>输入用户名和密码</td>
+<td>创建账号成功</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>重复用户名注册</td>
+<td>使用已存在的用户名</td>
+<td>注册失败提示</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>空用户名注册</td>
+<td>用户名为空</td>
+<td>注册失败提示</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>正确密码登录</td>
+<td>输入正确凭证</td>
+<td>登录成功，显示战绩</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>错误密码登录</td>
+<td>输入错误密码</td>
+<td>登录失败提示</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>游客模式</td>
+<td>选择游客</td>
+<td>可正常游戏，不记录战绩</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>战绩更新</td>
+<td>完成一局对战</td>
+<td>胜者 wins+1，双方 total+1</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>数据持久化</td>
+<td>重启程序后查看</td>
+<td>战绩数据保留</td>
+<td>✅ 通过</td>
+</tr>
+</tbody>
+</table>
+<h4 id="713-录像与回放测试">7.1.3 录像与回放测试 </h4>
+<table>
+<thead>
+<tr>
+<th>测试场景</th>
+<th>操作</th>
+<th>预期结果</th>
+<th>实际结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>录像保存</td>
+<td>对局中点击 Save</td>
+<td>生成 .txt 和 .replay.json</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>Console 回放</td>
+<td>运行 replay_console.py</td>
+<td>逐步显示每一步</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>GUI 回放</td>
+<td>点击 Replay 按钮</td>
+<td>进入回放模式，可步进</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>回放退出</td>
+<td>点击 Exit Replay</td>
+<td>返回正常模式</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>含 pass 的回放</td>
+<td>回放包含 pass 操作的对局</td>
+<td>正确执行 pass</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>含 resign 的回放</td>
+<td>回放包含认输的对局</td>
+<td>正确执行 resign</td>
+<td>✅ 通过</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-ai-性能与对比">7.2 AI 性能与对比 </h3>
+<h4 id="721-自博弈测试方案">7.2.1 自博弈测试方案 </h4>
+<p>使用 <code>reversi_ai_battle.py</code> 脚本进行自动化测试：</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token comment"># AI1 vs AI2，各 10 局交换先后手，共 20 局</span>
+python reversi_ai_battle.py <span class="token number">20</span> 1v2
+
+<span class="token comment"># AI2 vs AI3，同上</span>
+python reversi_ai_battle.py <span class="token number">20</span> 2v3
+</code></pre><h4 id="722-测试结果">7.2.2 测试结果 </h4>
+<p><strong>AI2 vs AI1 对战结果（示例）：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>Running 20 games: AI2 (weighted) vs AI1 (random)
+============================================================
+Game  1: AI2 (weighted)=Black -&gt; AI2 (weighted) wins
+Game  2: AI2 (weighted)=White -&gt; AI2 (weighted) wins
+...
+============================================================
+Results after 20 games:
+  AI2 (weighted) wins:  18 (90.0%)
+  AI1 (random) wins:     2 (10.0%)
+  Draws:                 0 (0.0%)
+
+✓ AI2 (weighted) is clearly stronger than AI1 (random)!
+</code></pre><p><strong>AI3 vs AI2 对战结果（示例）：</strong></p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>Running 20 games: AI3 (MCTS) vs AI2 (weighted)
+============================================================
+...
+============================================================
+Results after 20 games:
+  AI3 (MCTS) wins:     15 (75.0%)
+  AI2 (weighted) wins:  5 (25.0%)
+  Draws:                0 (0.0%)
+
+✓ AI3 (MCTS) is clearly stronger than AI2 (weighted)!
+</code></pre><h4 id="723-ai-强弱关系总结">7.2.3 AI 强弱关系总结 </h4>
+<table>
+<thead>
+<tr>
+<th>对战组合</th>
+<th>高级 AI 胜率</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI2 vs AI1</td>
+<td>约 90%</td>
+<td>AI2 明显强于 AI1</td>
+</tr>
+<tr>
+<td>AI3 vs AI2</td>
+<td>约 70-80%</td>
+<td>AI3 稳定强于 AI2</td>
+</tr>
+<tr>
+<td>AI3 vs AI1</td>
+<td>约 95%+</td>
+<td>AI3 远强于 AI1</td>
+</tr>
+</tbody>
+</table>
+<p>测试结果验证了三级 AI 的强弱层次分明，符合设计预期。</p>
+<h3 id="73-异常与边界测试">7.3 异常与边界测试 </h3>
+<table>
+<thead>
+<tr>
+<th>测试场景</th>
+<th>操作</th>
+<th>预期行为</th>
+<th>实际结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>非法落子</td>
+<td>点击已有棋子的位置</td>
+<td>提示非法，不执行</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>越界落子</td>
+<td>输入超出棋盘的坐标</td>
+<td>提示非法，不执行</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>黑白棋无翻转落子</td>
+<td>落子不翻转任何棋子</td>
+<td>提示非法，不执行</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>有子可下时 pass</td>
+<td>黑白棋有合法落子时 pass</td>
+<td>提示不允许，不执行</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>悔棋上限</td>
+<td>连续悔棋超过 3 次</td>
+<td>提示已达上限</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>空悔棋</td>
+<td>开局立即悔棋</td>
+<td>提示无可悔棋</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>加载错误文件</td>
+<td>加载格式错误的存档</td>
+<td>提示加载失败</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>加载空文件</td>
+<td>加载空文件</td>
+<td>提示加载失败</td>
+<td>✅ 通过</td>
+</tr>
+<tr>
+<td>游戏结束后操作</td>
+<td>游戏结束后尝试落子</td>
+<td>忽略操作</td>
+<td>✅ 通过</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="8-实验总结与反思">8. 实验总结与反思 </h2>
+<h3 id="81-架构设计的优点">8.1 架构设计的优点 </h3>
+<ol>
+<li>
+<p><strong>领域层稳定</strong>：<code>Game</code> 抽象基类建立了稳定的契约，第二阶段新增黑白棋时无需修改任何现有游戏代码。</p>
+</li>
+<li>
+<p><strong>扩展性良好</strong>：通过 Factory 模式和依赖注入，新增游戏类型只需：</p>
+<ul>
+<li>实现 <code>Game</code> 接口</li>
+<li>在 <code>GameFactory</code> 注册</li>
+<li>客户端代码无需修改</li>
+</ul>
+</li>
+<li>
+<p><strong>模块解耦</strong>：AI、账号、录像作为独立的 Service 模块，可被 Console 和 GUI 共享，也可独立测试。</p>
+</li>
+<li>
+<p><strong>代码复用</strong>：<code>Board</code>、<code>Cell</code>、<code>Player</code> 等基础组件被所有游戏共享，避免重复实现。</p>
+</li>
+</ol>
+<h3 id="82-实现中的权衡">8.2 实现中的权衡 </h3>
+<ol>
+<li>
+<p><strong>GuiClient 代码量</strong>：<code>GuiClient.py</code> 达到约 1000 行，这是在时间约束下的权衡。核心逻辑已经分离到独立模块，GUI 代码主要是界面布局和事件处理。</p>
+</li>
+<li>
+<p><strong>简化的围棋规则</strong>：Go 实现采用了简化规则（无 Ko 规则、简化计分），这是为了控制项目范围，但架构上预留了扩展空间。</p>
+</li>
+<li>
+<p><strong>AI 仅支持黑白棋</strong>：由于时间限制，AI 只实现了黑白棋。但 AI 函数的设计是通用的，未来可以为五子棋和围棋添加类似的 AI 模块。</p>
+</li>
+</ol>
+<h3 id="83-遇到的困难与解决">8.3 遇到的困难与解决 </h3>
+<ol>
+<li>
+<p><strong>Tkinter 回放模式的状态管理</strong></p>
+<ul>
+<li>问题：回放模式和正常模式需要不同的 UI 状态</li>
+<li>解决：引入 <code>_replay_mode</code> 标志和专用的 Enter/Exit 方法</li>
+</ul>
+</li>
+<li>
+<p><strong>AI 回合的界面响应</strong></p>
+<ul>
+<li>问题：AI 计算时界面冻结</li>
+<li>解决：使用 <code>Tkinter.after()</code> 异步调度，加入 <code>_ai_thinking</code> 防止重入</li>
+</ul>
+</li>
+<li>
+<p><strong>MCTS 性能调优</strong></p>
+<ul>
+<li>问题：模拟次数太多导致响应慢</li>
+<li>解决：设置合理的 <code>num_simulations=200</code> 和 <code>max_depth=60</code></li>
+</ul>
+</li>
+<li>
+<p><strong>账号数据持久化</strong></p>
+<ul>
+<li>问题：多次写入可能导致数据损坏</li>
+<li>解决：每次修改后立即写入完整 JSON，使用异常处理保证健壮性</li>
+</ul>
+</li>
+</ol>
+<h3 id="84-未来改进方向">8.4 未来改进方向 </h3>
+<ol>
+<li>
+<p><strong>网络对战</strong>：实现基于 WebSocket 或 TCP 的客户端-服务器架构，支持多人在线对战。</p>
+</li>
+<li>
+<p><strong>更完整的围棋规则</strong>：实现 Ko 规则、标准领地计分、贴目（Komi）支持。</p>
+</li>
+<li>
+<p><strong>五子棋和围棋 AI</strong>：为五子棋实现 Minimax + Alpha-Beta 剪枝，为围棋实现简单的 MCTS。</p>
+</li>
+<li>
+<p><strong>GUI 重构</strong>：将 <code>GuiClient</code> 拆分为更细粒度的组件（BoardView、AccountView、ReplayController），或考虑使用 PyQt 重写。</p>
+</li>
+<li>
+<p><strong>更丰富的统计</strong>：按游戏类型分开统计战绩、对局历史查询、ELO 积分系统。</p>
+</li>
+</ol>
+<hr>
+<h2 id="9-附录">9. 附录 </h2>
+<h3 id="91-uml-类图">9.1 UML 类图 </h3>
+<h4 id="911-系统分层架构图">9.1.1 系统分层架构图 </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌──────────────────────────────────────────────────────────────┐
+│                     表现层 (Presentation Layer)               │
+│  ┌─────────────────────┐     ┌─────────────────────────────┐ │
+│  │   ConsoleClient     │     │        GuiClient            │ │
+│  │  (Text I/O, cmds)   │     │  (Tkinter Canvas, buttons)  │ │
+│  └──────────┬──────────┘     └─────────────┬───────────────┘ │
+└─────────────┼──────────────────────────────┼─────────────────┘
+              │                              │
+              │      ┌──────────────┐        │
+              └──────►  GameFactory ◄────────┘
+                     └──────┬───────┘
+                            │ creates
+              ┌─────────────┴─────────────┐
+              ▼                           ▼
+┌──────────────────────────────────────────────────────────────┐
+│                      服务层 (Service Layer)                   │
+│  ┌──────────────┐  ┌──────────────────┐  ┌────────────────┐ │
+│  │  ReversiAI   │  │ AccountRepository │  │  GameRecorder  │ │
+│  │  (AI策略)    │  │   (账号管理)      │  │   (录像记录)   │ │
+│  └──────────────┘  └──────────────────┘  └────────────────┘ │
+└──────────────────────────────────────────────────────────────┘
+                            │
+                            │ 调用
+                            ▼
+┌──────────────────────────────────────────────────────────────┐
+│                      领域层 (Domain Layer)                    │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │                    Game (ABC)                         │   │
+│  │  start, play_move, pass_turn, undo, resign            │   │
+│  │  save_to_file, load_from_file, get_status, get_board  │   │
+│  └──────────────────────────────────────────────────────┘   │
+│            ▲                ▲                ▲               │
+│            │                │                │               │
+│  ┌─────────┴─────┐  ┌───────┴───────┐  ┌─────┴─────────┐    │
+│  │  GomokuGame   │  │    GoGame     │  │  ReversiGame  │    │
+│  │  (五子棋)     │  │    (围棋)     │  │   (黑白棋)    │    │
+│  └───────────────┘  └───────────────┘  └───────────────┘    │
+│                            │                                 │
+│                            │ uses                            │
+│                            ▼                                 │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │                     Board                             │   │
+│  │  _grid: list[list[Cell]], size, get, set, is_inside   │   │
+│  │  copy, clear                                          │   │
+│  └───────────────────────┬──────────────────────────────┘   │
+│                          │                                   │
+│  ┌───────────────────────┴──────────────────────────────┐   │
+│  │                     Cell (Enum)                       │   │
+│  │  EMPTY=".", BLACK="X", WHITE="O"                      │   │
+│  └──────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────┘
+</code></pre><h4 id="912-核心类图mermaid-格式">9.1.2 核心类图（Mermaid 格式） </h4>
+<div class="mermaid">classDiagram
+    direction TB
+
+    class Game {
+        &lt;&lt;abstract&gt;&gt;
+        #_board: Board
+        #_status: GameStatus
+        #_current_player: Player
+        +start(board_size: int)*
+        +play_move(x: int, y: int)* bool
+        +pass_turn()* bool
+        +undo()* bool
+        +resign()*
+        +save_to_file(path: str)* bool
+        +load_from_file(path: str)* bool
+        +get_status() GameStatus
+        +get_board() Board
+        +get_current_player() Player
+        +is_running() bool
+    }
+
+    class GomokuGame {
+        -_move_history: list
+        +DIRECTIONS: list
+        +start(board_size: int)
+        +play_move(x: int, y: int) bool
+        +pass_turn() bool
+        +undo() bool
+        +resign()
+        -_check_win(x, y) bool
+        -_count_in_direction() int
+        -_is_board_full() bool
+        +get_move_count() int
+    }
+
+    class GoGame {
+        -_captured_by_black: int
+        -_captured_by_white: int
+        -_consecutive_passes: int
+        -_history: list~GoSnapshot~
+        +VALID_SIZES: set
+        +DIRECTIONS: list
+        +start(board_size: int)
+        +play_move(x: int, y: int) bool
+        +pass_turn() bool
+        +undo() bool
+        -_get_group(x, y) set
+        -_get_group_liberties(x, y) int
+        -_capture_dead_groups() int
+        +get_captured_stones() tuple
+    }
+
+    class ReversiGame {
+        -_history: list~ReversiSnapshot~
+        -_consecutive_no_move_passes: int
+        +_DIRECTIONS: list
+        +start(board_size: int)
+        +play_move(x: int, y: int) bool
+        +pass_turn() bool
+        +undo() bool
+        -_find_flips(x, y, player) list
+        -_get_legal_moves(player) list
+        -_finalize_game()
+        +get_legal_moves(player) list
+    }
+
+    class Board {
+        -_size: int
+        -_grid: list~list~Cell~~
+        +size: int
+        +is_inside(x, y) bool
+        +get(x, y) Cell
+        +set(x, y, value)
+        +copy() Board
+        +clear()
+    }
+
+    class Cell {
+        &lt;&lt;enum&gt;&gt;
+        EMPTY = "."
+        BLACK = "X"
+        WHITE = "O"
+    }
+
+    class GameStatus {
+        &lt;&lt;enum&gt;&gt;
+        RUNNING
+        BLACK_WIN
+        WHITE_WIN
+        DRAW
+        BLACK_RESIGNED
+        WHITE_RESIGNED
+    }
+
+    class Player {
+        &lt;&lt;enum&gt;&gt;
+        BLACK
+        WHITE
+        +opposite() Player
+        +to_cell() Cell
+    }
+
+    class GameFactory {
+        +create_game(game_type: str)$ Game
+        +get_supported_games()$ list~str~
+    }
+
+    Game &lt;|-- GomokuGame
+    Game &lt;|-- GoGame
+    Game &lt;|-- ReversiGame
+    GomokuGame --&gt; Board
+    GoGame --&gt; Board
+    ReversiGame --&gt; Board
+    Board --&gt; Cell
+    Game --&gt; GameStatus
+    Game --&gt; Player
+    GameFactory ..&gt; GomokuGame : creates
+    GameFactory ..&gt; GoGame : creates
+    GameFactory ..&gt; ReversiGame : creates
+</div><h4 id="913-服务层类图">9.1.3 服务层类图 </h4>
+<div class="mermaid">classDiagram
+    direction TB
+
+    class AccountRepository {
+        -_path: str
+        -_accounts: Dict~str, UserAccount~
+        +register(username, password) UserAccount
+        +authenticate(username, password) UserAccount
+        +record_result(username, is_win)
+        +get_user(username) UserAccount
+        +get_all_users() list
+        +delete_user(username) bool
+        -_load_from_disk()
+        -_save_to_disk()
+    }
+
+    class UserAccount {
+        &lt;&lt;dataclass&gt;&gt;
+        +username: str
+        +password_hash: str
+        +total_games: int
+        +wins: int
+        +win_rate: float
+        +to_dict() dict
+        +from_dict(data)$ UserAccount
+    }
+
+    class GameRecorder {
+        -_moves: list~MoveRecord~
+        -_game_type: str
+        -_board_size: int
+        -_black_username: str
+        -_white_username: str
+        +start_new_game(type, size, usernames)
+        +record_move(player, action, x, y)
+        +save_to_file(path) bool
+        +get_moves() list
+        +to_dict() dict
+    }
+
+    class MoveRecord {
+        &lt;&lt;dataclass&gt;&gt;
+        +game_type: str
+        +player: str
+        +action: str
+        +x: int
+        +y: int
+        +move_index: int
+    }
+
+    class ReversiAI {
+        &lt;&lt;module&gt;&gt;
+        +POSITION_WEIGHTS: list
+        +choose_random_move(game) tuple
+        +choose_weighted_move(game) tuple
+        +choose_mcts_move(game) tuple
+    }
+
+    class MCTSNode {
+        +game_state: ReversiGame
+        +parent: MCTSNode
+        +move: tuple
+        +children: list
+        +visits: int
+        +wins: float
+        +untried_moves: list
+        +ucb1_score() float
+        +best_child() MCTSNode
+        +expand() MCTSNode
+        +is_fully_expanded() bool
+        +is_terminal() bool
+    }
+
+    AccountRepository --&gt; UserAccount : manages
+    GameRecorder --&gt; MoveRecord : contains
+    ReversiAI --&gt; MCTSNode : uses
+</div><h4 id="914-客户端类图">9.1.4 客户端类图 </h4>
+<div class="mermaid">classDiagram
+    direction TB
+
+    class ConsoleClient {
+        -_game: Game
+        -_game_type: str
+        -_show_hints: bool
+        -_max_undos_per_game: int
+        -_undo_count: int
+        -_black_controller: str
+        -_white_controller: str
+        -_recorder: GameRecorder
+        -_accounts: AccountRepository
+        -_black_user: UserAccount
+        -_white_user: UserAccount
+        +HINT_LINE: str
+        +CONTROLLER_HUMAN: str
+        +CONTROLLER_AI1/AI2/AI3: str
+        +run()
+        -_game_loop()
+        -_execute_command(cmd) bool
+        -_execute_ai_turn()
+        -_print_board()
+        -_print_result()
+        -_login_or_register_player(role)
+        -_update_account_stats_on_game_end()
+    }
+
+    class GuiClient {
+        -_game: Game
+        -_game_type: str
+        -_board_size: int
+        -_undo_count: int
+        -_black_controller: str
+        -_white_controller: str
+        -_ai_thinking: bool
+        -_accounts: AccountRepository
+        -_recorder: GameRecorder
+        -_replay_mode: bool
+        -_replay_data: dict
+        -_replay_index: int
+        -_root: Tk
+        -_canvas: Canvas
+        +CELL_SIZE: int
+        +STONE_RADIUS: int
+        +PADDING: int
+        +AI_DELAY_MS: int
+        +run()
+        -_build_ui()
+        -_start_game()
+        -_update_display()
+        -_draw_board()
+        -_on_canvas_click(event)
+        -_execute_ai_turn()
+        -_enter_replay_mode()
+        -_apply_next_replay_move()
+        -_exit_replay_mode()
+    }
+
+    ConsoleClient --&gt; Game : uses
+    ConsoleClient --&gt; GameFactory : uses
+    ConsoleClient --&gt; AccountRepository : uses
+    ConsoleClient --&gt; GameRecorder : uses
+    GuiClient --&gt; Game : uses
+    GuiClient --&gt; GameFactory : uses
+    GuiClient --&gt; AccountRepository : uses
+    GuiClient --&gt; GameRecorder : uses
+</div><h4 id="915-模块依赖关系总结">9.1.5 模块依赖关系总结 </h4>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>依赖</th>
+<th>被依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cell</code></td>
+<td>(无)</td>
+<td><code>Board</code>, <code>Game</code>, 客户端</td>
+</tr>
+<tr>
+<td><code>Board</code></td>
+<td><code>Cell</code></td>
+<td><code>Game</code>, <code>GomokuGame</code>, <code>GoGame</code>, <code>ReversiGame</code></td>
+</tr>
+<tr>
+<td><code>Player</code>, <code>GameStatus</code></td>
+<td><code>Cell</code></td>
+<td><code>Game</code>, 客户端</td>
+</tr>
+<tr>
+<td><code>Game</code> (ABC)</td>
+<td><code>Board</code>, <code>Player</code>, <code>GameStatus</code></td>
+<td><code>GameFactory</code>, 客户端</td>
+</tr>
+<tr>
+<td><code>GomokuGame</code></td>
+<td><code>Game</code>, <code>Board</code>, <code>Cell</code></td>
+<td><code>GameFactory</code></td>
+</tr>
+<tr>
+<td><code>GoGame</code></td>
+<td><code>Game</code>, <code>Board</code>, <code>Cell</code></td>
+<td><code>GameFactory</code></td>
+</tr>
+<tr>
+<td><code>ReversiGame</code></td>
+<td><code>Game</code>, <code>Board</code>, <code>Cell</code></td>
+<td><code>GameFactory</code>, <code>ReversiAI</code></td>
+</tr>
+<tr>
+<td><code>GameFactory</code></td>
+<td><code>GomokuGame</code>, <code>GoGame</code>, <code>ReversiGame</code></td>
+<td><code>ConsoleClient</code>, <code>GuiClient</code></td>
+</tr>
+<tr>
+<td><code>ReversiAI</code></td>
+<td><code>ReversiGame</code>, <code>Player</code></td>
+<td><code>ConsoleClient</code>, <code>GuiClient</code></td>
+</tr>
+<tr>
+<td><code>UserAccount</code></td>
+<td>(无)</td>
+<td><code>AccountRepository</code></td>
+</tr>
+<tr>
+<td><code>AccountRepository</code></td>
+<td><code>UserAccount</code></td>
+<td><code>ConsoleClient</code>, <code>GuiClient</code></td>
+</tr>
+<tr>
+<td><code>MoveRecord</code></td>
+<td>(无)</td>
+<td><code>GameRecorder</code></td>
+</tr>
+<tr>
+<td><code>GameRecorder</code></td>
+<td><code>MoveRecord</code>, <code>Player</code></td>
+<td><code>ConsoleClient</code>, <code>GuiClient</code></td>
+</tr>
+<tr>
+<td><code>ConsoleClient</code></td>
+<td><code>Game</code>, <code>GameFactory</code>, <code>AccountRepository</code>, <code>GameRecorder</code>, <code>ReversiAI</code></td>
+<td><code>main.py</code></td>
+</tr>
+<tr>
+<td><code>GuiClient</code></td>
+<td><code>Game</code>, <code>GameFactory</code>, <code>AccountRepository</code>, <code>GameRecorder</code>, <code>ReversiAI</code></td>
+<td><code>main_gui.py</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="916-状态快照类用于悔棋">9.1.6 状态快照类（用于悔棋） </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────────────────────────────┐
+│            GoSnapshot                   │
+│            &lt;&lt;dataclass&gt;&gt;                │
+├─────────────────────────────────────────┤
+│ + board: Board                          │
+│ + current_player: Player                │
+│ + captured_by_black: int                │
+│ + captured_by_white: int                │
+│ + consecutive_passes: int               │
+│ + status: GameStatus                    │
+└─────────────────────────────────────────┘
+
+┌─────────────────────────────────────────┐
+│          ReversiSnapshot                │
+│            &lt;&lt;dataclass&gt;&gt;                │
+├─────────────────────────────────────────┤
+│ + board: Board                          │
+│ + current_player: Player                │
+│ + status: GameStatus                    │
+│ + consecutive_no_move_passes: int       │
+└─────────────────────────────────────────┘
+</code></pre><p>悔棋机制说明：</p>
+<ul>
+<li><strong>五子棋 (GomokuGame)</strong>：使用简单的 <code>_move_history: list[tuple[int, int, Player]]</code> 记录每步落子，悔棋时恢复单个格子即可</li>
+<li><strong>围棋 (GoGame)</strong>：使用 <code>GoSnapshot</code> 完整快照，因为一步落子可能触发多个提子</li>
+<li><strong>黑白棋 (ReversiGame)</strong>：使用 <code>ReversiSnapshot</code> 完整快照，因为一步落子可能翻转多个棋子</li>
+</ul>
+<h3 id="92-关键命令行示例">9.2 关键命令行示例 </h3>
+<h4 id="启动控制台客户端">启动控制台客户端 </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> src
+python main.py
+</code></pre><h4 id="启动图形界面">启动图形界面 </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> src
+python main_gui.py
+</code></pre><h4 id="运行-ai-自博弈测试">运行 AI 自博弈测试 </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> src
+<span class="token comment"># AI1 vs AI2，20 局</span>
+python reversi_ai_battle.py <span class="token number">20</span> 1v2
+
+<span class="token comment"># AI2 vs AI3，20 局</span>
+python reversi_ai_battle.py <span class="token number">20</span> 2v3
+
+<span class="token comment"># AI1 vs AI3，20 局</span>
+python reversi_ai_battle.py <span class="token number">20</span> 1v3
+</code></pre><h4 id="回放录像">回放录像 </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> src
+python replay_console.py path/to/game.replay.json
+</code></pre><h4 id="运行基础测试">运行基础测试 </h4>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token builtin class-name">cd</span> <span class="token builtin class-name">test</span>
+python smoke-test-1.py
+python smoke-test-2.py
+</code></pre><h3 id="93-仓库与演示链接">9.3 仓库与演示链接 </h3>
+<ul>
+<li><strong>代码仓库：</strong> [待填入 GitHub 仓库链接]</li>
+<li><strong>演示视频：</strong> [待填入演示视频链接]</li>
+</ul>
+<hr>
+<p><em>报告结束</em></p>
+
+      </div>
+      
+      
+    
+    
+    <script type="module">
+// TODO: If ZenUML gets integrated into mermaid in the future,
+//      we can remove the following lines.
+
+
+var MERMAID_CONFIG = ({"startOnLoad":false});
+if (typeof MERMAID_CONFIG !== 'undefined') {
+  MERMAID_CONFIG.startOnLoad = false
+  MERMAID_CONFIG.cloneCssStyles = false
+  MERMAID_CONFIG.theme = "default"
+}
+
+mermaid.initialize(MERMAID_CONFIG || {})
+if (typeof(window['Reveal']) !== 'undefined') {
+  function mermaidRevealHelper(event) {
+    var currentSlide = event.currentSlide
+    var diagrams = currentSlide.querySelectorAll('.mermaid')
+    for (var i = 0; i < diagrams.length; i++) {
+      var diagram = diagrams[i]
+      if (!diagram.hasAttribute('data-processed')) {
+        mermaid.init(null, diagram, ()=> {
+          Reveal.slide(event.indexh, event.indexv)
+        })
+      }
+    }
+  }
+  Reveal.addEventListener('slidetransitionend', mermaidRevealHelper)
+  Reveal.addEventListener('ready', mermaidRevealHelper)
+  await mermaid.run({
+    nodes: document.querySelectorAll('.mermaid')
+  })
+} else {
+  await mermaid.run({
+    nodes: document.querySelectorAll('.mermaid')
+  })
+}
+</script>
+    
+    
+    
+  
+    </body></html>

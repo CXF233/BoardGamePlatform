@@ -1,0 +1,14 @@
+{
+  "golden retriever": {
+    "username": "golden retriever",
+    "password_hash": "41f9a46aee96cd7d291632ef76db2184e402cc6c86787338498d1df61ac7c50a",
+    "total_games": 0,
+    "wins": 0
+  },
+  "Maltese": {
+    "username": "Maltese",
+    "password_hash": "b0e05b8c6e0c4462c2dbf88051785c9cb419ce0e8c95d9b44fb27934cc052dab",
+    "total_games": 0,
+    "wins": 0
+  }
+}
