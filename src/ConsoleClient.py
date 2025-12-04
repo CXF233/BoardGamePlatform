@@ -8,6 +8,7 @@ the board to the terminal.
 
 import time
 
+from Accounts import AccountRepository, UserAccount
 from Game import Game, GameStatus, Player
 from GameFactory import GameFactory
 from GameRecorder import GameRecorder
@@ -38,6 +39,12 @@ class ConsoleClient:
         self._white_controller: str = self.CONTROLLER_HUMAN
         # Game recorder for move history
         self._recorder: GameRecorder = GameRecorder()
+        # Account system
+        self._accounts: AccountRepository = AccountRepository()
+        self._black_user: UserAccount | None = None
+        self._white_user: UserAccount | None = None
+        self._black_is_guest: bool = True
+        self._white_is_guest: bool = True
 
     def run(self) -> None:
         """Main entry point to run the console client."""
@@ -66,12 +73,19 @@ class ConsoleClient:
             self._black_controller = self.CONTROLLER_HUMAN
             self._white_controller = self.CONTROLLER_HUMAN
 
+        # Setup player accounts (login/register/guest)
+        self._setup_players_for_game()
+
         # Start the game
         self._game.start(board_size)
         self._undo_count = 0
 
-        # Start recording the game
-        self._recorder.start_new_game(self._game_type, board_size)
+        # Start recording the game with username metadata
+        black_username = self._black_user.username if self._black_user else None
+        white_username = self._white_user.username if self._white_user else None
+        self._recorder.start_new_game(
+            self._game_type, board_size, black_username, white_username
+        )
 
         game_name = {"gomoku": "Gomoku", "go": "Go", "reversi": "Reversi"}.get(
             self._game_type, self._game_type.capitalize()
@@ -172,6 +186,207 @@ class ConsoleClient:
         print(f"  Black: {fmt(self._black_controller)}")
         print(f"  White: {fmt(self._white_controller)}")
 
+    def _get_player_label(self, player: Player) -> str:
+        """
+        Get a display label for a player including username/guest/AI info.
+
+        Args:
+            player: The player (BLACK or WHITE).
+
+        Returns:
+            A formatted string like "Black (alice)" or "White (guest)" or "Black (ai2)".
+        """
+        if player == Player.BLACK:
+            base = "Black"
+            user = self._black_user
+            is_guest = self._black_is_guest
+            controller = self._black_controller
+        else:
+            base = "White"
+            user = self._white_user
+            is_guest = self._white_is_guest
+            controller = self._white_controller
+
+        # For Reversi AI controllers
+        if self._game_type == "reversi" and controller != self.CONTROLLER_HUMAN:
+            return f"{base} ({controller})"
+
+        # For logged-in users
+        if user is not None:
+            return f"{base} ({user.username})"
+
+        # For guests
+        if is_guest:
+            return f"{base} (guest)"
+
+        return base
+
+    def _login_or_register_player(self, role: str) -> tuple[UserAccount | None, bool]:
+        """
+        Prompt a player to login, register, or play as guest.
+
+        Args:
+            role: "Black" or "White" for display messages.
+
+        Returns:
+            A tuple of (UserAccount or None, is_guest: bool).
+            - If logged in or registered: (UserAccount, False)
+            - If guest: (None, True)
+        """
+        while True:
+            print(f"\nSelect for {role}:")
+            print("  [1] Login with existing account")
+            print("  [2] Register new account")
+            print("  [3] Play as guest (no stats tracking)")
+            choice = input("Enter choice (1/2/3): ").strip()
+
+            if choice == "1":
+                # Login
+                username = input("Username: ").strip()
+                password = input("Password: ").strip()
+                user = self._accounts.authenticate(username, password)
+                if user is not None:
+                    print(
+                        f"Welcome back, {user.username}! (Wins: {user.wins}, Total: {user.total_games})"
+                    )
+                    return (user, False)
+                else:
+                    print("Invalid username or password. Try again.")
+
+            elif choice == "2":
+                # Register
+                username = input("Choose username: ").strip()
+                password = input("Choose password: ").strip()
+                user = self._accounts.register(username, password)
+                if user is not None:
+                    print(f"Account created! Welcome, {user.username}!")
+                    return (user, False)
+                else:
+                    print("Username already exists or is invalid. Try again.")
+
+            elif choice == "3":
+                # Guest
+                print(f"{role} will play as guest (stats not tracked).")
+                return (None, True)
+
+            else:
+                print("Invalid choice. Please enter 1, 2, or 3.")
+
+    def _setup_players_for_game(self) -> None:
+        """
+        Set up player accounts for both Black and White before starting a game.
+
+        For Reversi AI controllers, the corresponding player is treated as AI
+        and does not need login/register.
+        """
+        print("\n" + "=" * 40)
+        print("  Player Setup")
+        print("=" * 40)
+
+        # Setup Black player
+        if (
+            self._game_type == "reversi"
+            and self._black_controller != self.CONTROLLER_HUMAN
+        ):
+            # AI controller - no account needed
+            self._black_user = None
+            self._black_is_guest = False  # Not a guest, it's AI
+            print(f"\nBlack is controlled by {self._black_controller}.")
+        else:
+            self._black_user, self._black_is_guest = self._login_or_register_player(
+                "Black"
+            )
+
+        # Setup White player
+        if (
+            self._game_type == "reversi"
+            and self._white_controller != self.CONTROLLER_HUMAN
+        ):
+            # AI controller - no account needed
+            self._white_user = None
+            self._white_is_guest = False  # Not a guest, it's AI
+            print(f"\nWhite is controlled by {self._white_controller}.")
+        else:
+            self._white_user, self._white_is_guest = self._login_or_register_player(
+                "White"
+            )
+
+        # Print player summary
+        self._print_player_summary()
+
+    def _print_player_summary(self) -> None:
+        """Print a summary of the players for the current game."""
+        print("\n" + "-" * 40)
+        print("Players:")
+
+        # Black info
+        black_label = self._get_player_label(Player.BLACK)
+        if self._black_user is not None:
+            print(
+                f"  {black_label}: {self._black_user.wins}W/{self._black_user.total_games - self._black_user.wins}L"
+            )
+        else:
+            print(f"  {black_label}")
+
+        # White info
+        white_label = self._get_player_label(Player.WHITE)
+        if self._white_user is not None:
+            print(
+                f"  {white_label}: {self._white_user.wins}W/{self._white_user.total_games - self._white_user.wins}L"
+            )
+        else:
+            print(f"  {white_label}")
+
+        print("-" * 40)
+
+    def _update_account_stats_on_game_end(self, game: Game) -> None:
+        """
+        Update account statistics when a game ends.
+
+        Args:
+            game: The game instance that has ended.
+        """
+        status = game.get_status()
+
+        # Determine winners based on game status
+        black_win = False
+        white_win = False
+        is_over = True
+
+        if status == GameStatus.BLACK_WIN:
+            black_win = True
+            white_win = False
+        elif status == GameStatus.WHITE_WIN:
+            black_win = False
+            white_win = True
+        elif status == GameStatus.BLACK_RESIGNED:
+            black_win = False
+            white_win = True
+        elif status == GameStatus.WHITE_RESIGNED:
+            black_win = True
+            white_win = False
+        elif status == GameStatus.DRAW:
+            black_win = False
+            white_win = False
+        elif status == GameStatus.RUNNING:
+            is_over = False
+        else:
+            is_over = False
+
+        if not is_over:
+            return
+
+        # Update stats for logged-in users (not guests, not AI)
+        if self._black_user is not None and not self._black_is_guest:
+            self._accounts.record_result(self._black_user.username, black_win)
+            # Refresh the user object to get updated stats
+            self._black_user = self._accounts.get_user(self._black_user.username)
+
+        if self._white_user is not None and not self._white_is_guest:
+            self._accounts.record_result(self._white_user.username, white_win)
+            # Refresh the user object to get updated stats
+            self._white_user = self._accounts.get_user(self._white_user.username)
+
     def _get_current_controller(self) -> str:
         """Get the controller type for the current player."""
         if self._game is None:
@@ -217,10 +432,11 @@ class ConsoleClient:
                 self._print_result()
                 break
 
-            # Show current player
+            # Show current player with username/guest/AI info
             current = self._game.get_current_player()
-            player_name = "Black (X)" if current == Player.BLACK else "White (O)"
-            print(f"Current player: {player_name}")
+            player_label = self._get_player_label(current)
+            stone = "X" if current == Player.BLACK else "O"
+            print(f"Current player: {player_label} [{stone}]")
 
             # Check if current player is AI (Reversi only)
             if self._game_type == "reversi" and self._is_current_player_ai():
@@ -424,11 +640,18 @@ class ConsoleClient:
             else:
                 self._black_controller = self.CONTROLLER_HUMAN
                 self._white_controller = self.CONTROLLER_HUMAN
+            # Setup player accounts for the new game
+            self._setup_players_for_game()
+
             new_game.start(board_size)
             self._game = new_game
             self._undo_count = 0
-            # Start recording the new game
-            self._recorder.start_new_game(self._game_type, board_size)
+            # Start recording the new game with username metadata
+            black_username = self._black_user.username if self._black_user else None
+            white_username = self._white_user.username if self._white_user else None
+            self._recorder.start_new_game(
+                self._game_type, board_size, black_username, white_username
+            )
             game_name = {"gomoku": "Gomoku", "go": "Go", "reversi": "Reversi"}.get(
                 self._game_type, self._game_type.capitalize()
             )
@@ -453,24 +676,51 @@ class ConsoleClient:
         return True
 
     def _print_result(self) -> None:
-        """Print the game result."""
+        """Print the game result and update account stats."""
         if self._game is None:
             return
 
+        # Update account stats first
+        self._update_account_stats_on_game_end(self._game)
+
         status = self._game.get_status()
+        black_label = self._get_player_label(Player.BLACK)
+        white_label = self._get_player_label(Player.WHITE)
 
         print("=" * 40)
         if status == GameStatus.BLACK_WIN:
-            print("  Game Over: Black (X) wins!")
+            print(f"  Game Over: {black_label} wins!")
         elif status == GameStatus.WHITE_WIN:
-            print("  Game Over: White (O) wins!")
+            print(f"  Game Over: {white_label} wins!")
         elif status == GameStatus.DRAW:
-            print("  Game Over: It's a draw!")
+            print(f"  Game Over: It's a draw between {black_label} and {white_label}!")
         elif status == GameStatus.BLACK_RESIGNED:
-            print("  Game Over: Black resigned. White (O) wins!")
+            print(f"  Game Over: {black_label} resigned. {white_label} wins!")
         elif status == GameStatus.WHITE_RESIGNED:
-            print("  Game Over: White resigned. Black (X) wins!")
+            print(f"  Game Over: {white_label} resigned. {black_label} wins!")
         print("=" * 40)
+
+        # Print updated stats for logged-in users
+        self._print_stats_after_game()
+
+    def _print_stats_after_game(self) -> None:
+        """Print updated stats for logged-in users after a game ends."""
+        has_stats = False
+
+        if self._black_user is not None:
+            has_stats = True
+            print(
+                f"  {self._black_user.username}: {self._black_user.wins}W/{self._black_user.total_games - self._black_user.wins}L (Win rate: {self._black_user.win_rate:.1f}%)"
+            )
+
+        if self._white_user is not None:
+            has_stats = True
+            print(
+                f"  {self._white_user.username}: {self._white_user.wins}W/{self._white_user.total_games - self._white_user.wins}L (Win rate: {self._white_user.win_rate:.1f}%)"
+            )
+
+        if has_stats:
+            print("=" * 40)
 
     def _print_help(self) -> None:
         """Print detailed help information about all available commands."""

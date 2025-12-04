@@ -12,10 +12,63 @@ Usage:
 
 import json
 import sys
+from typing import TYPE_CHECKING
 
 from Board import Cell
 from Game import Game, GameStatus
 from GameFactory import GameFactory
+
+if TYPE_CHECKING:
+    from Accounts import AccountRepository, UserAccount
+
+
+def load_accounts() -> "AccountRepository | None":
+    """
+    Try to load the AccountRepository for looking up user stats.
+
+    Returns:
+        An AccountRepository instance if successful, None otherwise.
+    """
+    try:
+        from Accounts import AccountRepository
+
+        repo = AccountRepository()
+        return repo
+    except Exception:
+        # If Accounts module is unavailable or accounts.json is missing/invalid,
+        # just return None - stats won't be shown
+        return None
+
+
+def get_player_label(
+    username: str | None,
+    accounts: "AccountRepository | None",
+) -> str:
+    """
+    Build a display label for a player based on username and account stats.
+
+    Args:
+        username: The player's username, or None for guest/unknown.
+        accounts: The AccountRepository to look up stats, or None.
+
+    Returns:
+        A formatted label like "alice (3W/5L)" or "guest" or "unknown".
+    """
+    if username is None:
+        return "guest"
+
+    if accounts is None:
+        # No accounts loaded, just show username
+        return username
+
+    user = accounts.get_user(username)
+    if user is None:
+        # Username not found in accounts
+        return f"{username} (no stats)"
+
+    # Format with wins/losses
+    losses = user.total_games - user.wins
+    return f"{username} ({user.wins}W/{losses}L)"
 
 
 def load_replay(path: str) -> dict:
@@ -87,30 +140,48 @@ def print_status(game: Game) -> None:
     print(f"Status: {status_messages.get(status, 'Unknown')}")
 
 
-def format_move(move: dict) -> str:
+def format_move(
+    move: dict, black_username: str | None, white_username: str | None
+) -> str:
     """
-    Format a move record for display.
+    Format a move record for display, including username if available.
 
     Args:
         move: A move dictionary from the replay file.
+        black_username: Username of the black player, or None.
+        white_username: Username of the white player, or None.
 
     Returns:
         A formatted string describing the move.
     """
     index = move.get("move_index", "?")
-    player = move.get("player", "?").capitalize()
+    player = move.get("player", "?").lower()
     action = move.get("action", "?")
     x = move.get("x")
     y = move.get("y")
 
-    if action == "move" and x is not None and y is not None:
-        return f"Move {index}: {player} plays at ({x}, {y})"
-    elif action == "pass":
-        return f"Move {index}: {player} passes"
-    elif action == "resign":
-        return f"Move {index}: {player} resigns"
+    # Determine player label with username
+    if player == "black":
+        if black_username:
+            player_label = f"Black ({black_username})"
+        else:
+            player_label = "Black"
+    elif player == "white":
+        if white_username:
+            player_label = f"White ({white_username})"
+        else:
+            player_label = "White"
     else:
-        return f"Move {index}: {player} {action}"
+        player_label = player.capitalize()
+
+    if action == "move" and x is not None and y is not None:
+        return f"Move {index}: {player_label} plays at ({x}, {y})"
+    elif action == "pass":
+        return f"Move {index}: {player_label} passes"
+    elif action == "resign":
+        return f"Move {index}: {player_label} resigns"
+    else:
+        return f"Move {index}: {player_label} {action}"
 
 
 def replay_game(data: dict) -> None:
@@ -118,11 +189,19 @@ def replay_game(data: dict) -> None:
     Replay a recorded game, stepping through each move.
 
     Args:
-        data: The replay data dictionary containing game_type, board_size, moves.
+        data: The replay data dictionary containing game_type, board_size, moves,
+              and optionally black_username and white_username.
     """
     game_type = data["game_type"]
     board_size = data["board_size"]
     moves = data["moves"]
+
+    # Extract username metadata (may be None for older replay files or guests)
+    black_username: str | None = data.get("black_username")
+    white_username: str | None = data.get("white_username")
+
+    # Load accounts for stats lookup (may return None if unavailable)
+    accounts = load_accounts()
 
     # Create the game
     game = GameFactory.create_game(game_type)
@@ -137,11 +216,19 @@ def replay_game(data: dict) -> None:
         print(f"Error starting game: {e}")
         return
 
-    # Print header
+    # Print header with player information
     print("=" * 50)
     print(f"  Replay: {game_type.capitalize()} ({board_size}x{board_size})")
     print(f"  Total moves: {len(moves)}")
     print("=" * 50)
+    print()
+
+    # Print player summary with usernames and stats
+    print("Players:")
+    black_label = get_player_label(black_username, accounts)
+    white_label = get_player_label(white_username, accounts)
+    print(f"  Black: {black_label}")
+    print(f"  White: {white_label}")
     print()
 
     # Show initial board
@@ -184,8 +271,8 @@ def replay_game(data: dict) -> None:
             print(f"Warning: Unknown action '{action}'")
             continue
 
-        # Print the move and board
-        print(format_move(move))
+        # Print the move (with username) and board
+        print(format_move(move, black_username, white_username))
         print_board(game)
         print_status(game)
         print()
