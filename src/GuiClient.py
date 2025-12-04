@@ -11,8 +11,9 @@ Functions:
 """
 
 import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
+from tkinter import ttk, filedialog, messagebox, simpledialog
 
+from Accounts import AccountRepository, UserAccount
 from Board import Cell
 from Game import Game, GameStatus, Player
 from GameFactory import GameFactory
@@ -35,6 +36,13 @@ class GuiClient:
         self._board_size: int = 15
         self._max_undos_per_game: int = 3
         self._undo_count: int = 0
+
+        # Account system
+        self._accounts: AccountRepository = AccountRepository()
+        self._black_user: UserAccount | None = None
+        self._white_user: UserAccount | None = None
+        self._black_is_guest: bool = True
+        self._white_is_guest: bool = True
 
         # Create main window
         self._root = tk.Tk()
@@ -100,6 +108,19 @@ class GuiClient:
         # Right frame: buttons and status
         right_frame = ttk.Frame(self._root, padding="10")
         right_frame.grid(row=1, column=1, sticky="ns")
+
+        # Player info labels
+        self._black_info_label = ttk.Label(
+            right_frame, text="Black: -", font=("Arial", 10)
+        )
+        self._black_info_label.pack(pady=2)
+
+        self._white_info_label = ttk.Label(
+            right_frame, text="White: -", font=("Arial", 10)
+        )
+        self._white_info_label.pack(pady=2)
+
+        ttk.Separator(right_frame, orient="horizontal").pack(fill="x", pady=5)
 
         # Current player label
         self._player_label = ttk.Label(
@@ -207,6 +228,11 @@ class GuiClient:
             self._show_message("Invalid board size")
             return
 
+        # Setup player accounts before starting
+        if not self._setup_players_for_game_gui():
+            # User cancelled player setup
+            return
+
         # Create game via factory
         self._game = GameFactory.create_game(self._game_type)
         if self._game is None:
@@ -234,6 +260,7 @@ class GuiClient:
         # Clear message and update display
         self._show_message("")
         self._update_display()
+        self._update_player_info_labels()
 
     def _update_display(self) -> None:
         """Update the board display and status labels."""
@@ -368,11 +395,14 @@ class GuiClient:
         }
         self._status_label["text"] = f"Status: {status_text.get(status, 'Unknown')}"
 
-        # Disable buttons if game ended
+        # Disable buttons and update stats if game ended
         if not self._game.is_running():
             self._undo_btn["state"] = "disabled"
             self._pass_btn["state"] = "disabled"
             self._resign_btn["state"] = "disabled"
+            # Update account stats
+            self._update_account_stats_on_game_end(self._game)
+            self._update_player_info_labels()
 
     def _update_undo_counter_label(self) -> None:
         """Update the undo counter display."""
@@ -499,6 +529,197 @@ class GuiClient:
                 self._update_display()
             else:
                 self._show_message("Failed to load")
+
+    def _login_or_register_player_gui(
+        self, role: str
+    ) -> tuple[UserAccount | None, bool] | None:
+        """
+        Show a dialog for a player to login, register, or play as guest.
+
+        Args:
+            role: "Black" or "White" for display messages.
+
+        Returns:
+            A tuple of (UserAccount or None, is_guest: bool), or None if cancelled.
+        """
+        while True:
+            # Ask user to choose action
+            choice = simpledialog.askstring(
+                f"Player Setup - {role}",
+                f"Select option for {role}:\n\n"
+                "  1 = Login with existing account\n"
+                "  2 = Register new account\n"
+                "  3 = Play as guest\n\n"
+                "Enter 1, 2, or 3:",
+                parent=self._root,
+            )
+
+            if choice is None:
+                # User pressed Cancel
+                return None
+
+            choice = choice.strip()
+
+            if choice == "1":
+                # Login
+                username = simpledialog.askstring(
+                    f"{role} Login", "Username:", parent=self._root
+                )
+                if username is None:
+                    continue  # Go back to choice
+
+                password = simpledialog.askstring(
+                    f"{role} Login", "Password:", parent=self._root, show="*"
+                )
+                if password is None:
+                    continue
+
+                user = self._accounts.authenticate(username.strip(), password)
+                if user is not None:
+                    messagebox.showinfo(
+                        "Login Successful",
+                        f"Welcome back, {user.username}!\n"
+                        f"Wins: {user.wins}, Total: {user.total_games}",
+                        parent=self._root,
+                    )
+                    return (user, False)
+                else:
+                    messagebox.showerror(
+                        "Login Failed",
+                        "Invalid username or password.",
+                        parent=self._root,
+                    )
+
+            elif choice == "2":
+                # Register
+                username = simpledialog.askstring(
+                    f"{role} Register", "Choose username:", parent=self._root
+                )
+                if username is None:
+                    continue
+
+                password = simpledialog.askstring(
+                    f"{role} Register", "Choose password:", parent=self._root, show="*"
+                )
+                if password is None:
+                    continue
+
+                user = self._accounts.register(username.strip(), password)
+                if user is not None:
+                    messagebox.showinfo(
+                        "Registration Successful",
+                        f"Account created! Welcome, {user.username}!",
+                        parent=self._root,
+                    )
+                    return (user, False)
+                else:
+                    messagebox.showerror(
+                        "Registration Failed",
+                        "Username already exists or is invalid.",
+                        parent=self._root,
+                    )
+
+            elif choice == "3":
+                # Guest
+                return (None, True)
+
+            else:
+                messagebox.showwarning(
+                    "Invalid Choice",
+                    "Please enter 1, 2, or 3.",
+                    parent=self._root,
+                )
+
+    def _setup_players_for_game_gui(self) -> bool:
+        """
+        Set up player accounts for both Black and White via GUI dialogs.
+
+        Returns:
+            True if setup completed, False if user cancelled.
+        """
+        # Setup Black player
+        result = self._login_or_register_player_gui("Black")
+        if result is None:
+            return False
+        self._black_user, self._black_is_guest = result
+
+        # Setup White player
+        result = self._login_or_register_player_gui("White")
+        if result is None:
+            return False
+        self._white_user, self._white_is_guest = result
+
+        return True
+
+    def _get_player_info_text(self, user: UserAccount | None, is_guest: bool) -> str:
+        """
+        Build a display string for a player's info.
+
+        Args:
+            user: The UserAccount, or None.
+            is_guest: Whether the player is a guest.
+
+        Returns:
+            A formatted string like "alice (3W/5L)" or "guest".
+        """
+        if user is not None:
+            losses = user.total_games - user.wins
+            return f"{user.username} ({user.wins}W/{losses}L)"
+        elif is_guest:
+            return "guest"
+        else:
+            return "-"
+
+    def _update_player_info_labels(self) -> None:
+        """Update the player info labels with current user data."""
+        black_info = self._get_player_info_text(self._black_user, self._black_is_guest)
+        white_info = self._get_player_info_text(self._white_user, self._white_is_guest)
+
+        self._black_info_label["text"] = f"Black: {black_info}"
+        self._white_info_label["text"] = f"White: {white_info}"
+
+    def _update_account_stats_on_game_end(self, game: Game) -> None:
+        """
+        Update account statistics when a game ends.
+
+        Args:
+            game: The game instance that has ended.
+        """
+        status = game.get_status()
+
+        # Determine winners based on game status
+        black_win = False
+        white_win = False
+        is_over = True
+
+        if status == GameStatus.BLACK_WIN:
+            black_win = True
+        elif status == GameStatus.WHITE_WIN:
+            white_win = True
+        elif status == GameStatus.BLACK_RESIGNED:
+            white_win = True
+        elif status == GameStatus.WHITE_RESIGNED:
+            black_win = True
+        elif status == GameStatus.DRAW:
+            pass  # Both lose (is_win=False for both)
+        elif status == GameStatus.RUNNING:
+            is_over = False
+        else:
+            is_over = False
+
+        if not is_over:
+            return
+
+        # Update stats for logged-in users (not guests)
+        if self._black_user is not None and not self._black_is_guest:
+            self._accounts.record_result(self._black_user.username, black_win)
+            # Refresh user object to get updated stats
+            self._black_user = self._accounts.get_user(self._black_user.username)
+
+        if self._white_user is not None and not self._white_is_guest:
+            self._accounts.record_result(self._white_user.username, white_win)
+            # Refresh user object to get updated stats
+            self._white_user = self._accounts.get_user(self._white_user.username)
 
     def run(self) -> None:
         """Start the GUI main loop."""
