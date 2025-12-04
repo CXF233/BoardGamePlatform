@@ -17,6 +17,7 @@ from Accounts import AccountRepository, UserAccount
 from Board import Cell
 from Game import Game, GameStatus, Player
 from GameFactory import GameFactory
+from GameRecorder import GameRecorder
 
 
 class GuiClient:
@@ -43,6 +44,9 @@ class GuiClient:
         self._white_user: UserAccount | None = None
         self._black_is_guest: bool = True
         self._white_is_guest: bool = True
+
+        # Game recorder for move history
+        self._recorder: GameRecorder = GameRecorder()
 
         # Create main window
         self._root = tk.Tk()
@@ -232,6 +236,16 @@ class GuiClient:
         if not self._setup_players_for_game_gui():
             # User cancelled player setup
             return
+
+        # Start recording the game with username metadata
+        black_username = self._black_user.username if self._black_user else None
+        white_username = self._white_user.username if self._white_user else None
+        self._recorder.start_new_game(
+            self._game_type,
+            self._board_size,
+            black_username=black_username,
+            white_username=white_username,
+        )
 
         # Create game via factory
         self._game = GameFactory.create_game(self._game_type)
@@ -429,6 +443,10 @@ class GuiClient:
 
         # Try to play the move
         if self._game.play_move(x, y):
+            # Record the move (current player has switched, so use opposite)
+            self._recorder.record_move(
+                self._game.get_current_player().opposite(), "move", x, y
+            )
             self._show_message("")
             self._update_display()
         else:
@@ -456,7 +474,12 @@ class GuiClient:
         if self._game is None:
             return
 
+        # Capture current player before pass (it will switch after)
+        current_player = self._game.get_current_player()
+
         if self._game.pass_turn():
+            # Record the pass
+            self._recorder.record_move(current_player, "pass")
             self._show_message("")
             self._update_display()
         else:
@@ -478,6 +501,8 @@ class GuiClient:
             f"{'Black' if player == Player.BLACK else 'White'}, are you sure you want to resign?",
         )
         if result:
+            # Record the resign before changing game state
+            self._recorder.record_move(player, "resign")
             self._game.resign()
             self._show_message("")
             self._update_display()
@@ -494,9 +519,31 @@ class GuiClient:
         )
         if filepath:
             if self._game.save_to_file(filepath):
-                self._show_message("Game saved!")
+                # Generate replay filename and save replay
+                replay_path = self._get_replay_filename(filepath)
+                if self._recorder.save_to_file(replay_path):
+                    self._show_message(f"Saved! Replay: {replay_path}")
+                else:
+                    self._show_message("Game saved, replay failed")
             else:
                 self._show_message("Failed to save")
+
+    def _get_replay_filename(self, game_filename: str) -> str:
+        """
+        Generate a replay filename from the game save filename.
+
+        Args:
+            game_filename: The original game save filename.
+
+        Returns:
+            A filename with .replay.json extension.
+        """
+        # Remove existing extension if present
+        if "." in game_filename:
+            base = game_filename.rsplit(".", 1)[0]
+        else:
+            base = game_filename
+        return f"{base}.replay.json"
 
     def _on_load(self) -> None:
         """Handle Load button click."""
@@ -525,7 +572,17 @@ class GuiClient:
                 if self._game.is_running():
                     self._set_game_buttons_state("normal")
 
-                self._show_message("Game loaded!")
+                # Reset recorder for the loaded game (start fresh from this position)
+                black_username = self._black_user.username if self._black_user else None
+                white_username = self._white_user.username if self._white_user else None
+                self._recorder.start_new_game(
+                    self._game_type,
+                    self._board_size,
+                    black_username=black_username,
+                    white_username=white_username,
+                )
+
+                self._show_message("Game loaded! Recording restarted.")
                 self._update_display()
             else:
                 self._show_message("Failed to load")
