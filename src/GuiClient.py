@@ -18,6 +18,7 @@ from Board import Cell
 from Game import Game, GameStatus, Player
 from GameFactory import GameFactory
 from GameRecorder import GameRecorder
+from ReversiAI import choose_mcts_move, choose_random_move, choose_weighted_move
 
 
 class GuiClient:
@@ -30,6 +31,15 @@ class GuiClient:
     # Board padding
     PADDING = 20
 
+    # Controller type constants
+    CONTROLLER_HUMAN = "human"
+    CONTROLLER_AI1 = "ai1"
+    CONTROLLER_AI2 = "ai2"
+    CONTROLLER_AI3 = "ai3"
+
+    # AI move delay in milliseconds
+    AI_DELAY_MS = 300
+
     def __init__(self):
         """Initialize the GUI client."""
         self._game: Game | None = None
@@ -37,6 +47,11 @@ class GuiClient:
         self._board_size: int = 15
         self._max_undos_per_game: int = 3
         self._undo_count: int = 0
+
+        # Controller settings for each player (used for Reversi AI)
+        self._black_controller: str = self.CONTROLLER_HUMAN
+        self._white_controller: str = self.CONTROLLER_HUMAN
+        self._ai_thinking: bool = False  # Prevent re-entry during AI turn
 
         # Account system
         self._accounts: AccountRepository = AccountRepository()
@@ -93,9 +108,38 @@ class GuiClient:
         )
         self._start_btn.grid(row=0, column=4, padx=10)
 
+        # Controller selection frame (second row, for Reversi AI)
+        controller_frame = ttk.Frame(self._root, padding="5")
+        controller_frame.grid(row=1, column=0, columnspan=2, sticky="ew")
+
+        # Controller options
+        controller_options = ["Human", "AI (Level 1)", "AI (Level 2)", "AI (Level 3)"]
+
+        ttk.Label(controller_frame, text="Black:").grid(row=0, column=0, padx=5)
+        self._black_controller_var = tk.StringVar(value="Human")
+        self._black_controller_combo = ttk.Combobox(
+            controller_frame,
+            textvariable=self._black_controller_var,
+            values=controller_options,
+            state="disabled",
+            width=12,
+        )
+        self._black_controller_combo.grid(row=0, column=1, padx=5)
+
+        ttk.Label(controller_frame, text="White:").grid(row=0, column=2, padx=5)
+        self._white_controller_var = tk.StringVar(value="Human")
+        self._white_controller_combo = ttk.Combobox(
+            controller_frame,
+            textvariable=self._white_controller_var,
+            values=controller_options,
+            state="disabled",
+            width=12,
+        )
+        self._white_controller_combo.grid(row=0, column=3, padx=5)
+
         # Middle: Canvas for the board
         self._canvas_frame = ttk.Frame(self._root, padding="10")
-        self._canvas_frame.grid(row=1, column=0, sticky="nsew")
+        self._canvas_frame.grid(row=2, column=0, sticky="nsew")
 
         # Initial canvas (will be resized when game starts)
         self._canvas = tk.Canvas(
@@ -111,7 +155,7 @@ class GuiClient:
 
         # Right frame: buttons and status
         right_frame = ttk.Frame(self._root, padding="10")
-        right_frame.grid(row=1, column=1, sticky="ns")
+        right_frame.grid(row=2, column=1, sticky="ns")
 
         # Player info labels
         self._black_info_label = ttk.Label(
@@ -199,21 +243,34 @@ class GuiClient:
         self._set_game_buttons_state("disabled")
 
     def _on_game_type_changed(self, event=None) -> None:
-        """Update board size options when game type changes."""
+        """Update board size options and controller options when game type changes."""
         game_type = self._game_type_var.get()
         if game_type == "reversi":
             # Reversi is fixed at 8x8
             self._size_combo["values"] = ["8"]
             self._board_size_var.set("8")
             self._size_combo["state"] = "disabled"
+            # Enable AI controller selection for Reversi
+            self._black_controller_combo["state"] = "readonly"
+            self._white_controller_combo["state"] = "readonly"
         elif game_type == "go":
             self._size_combo["values"] = ["9", "13", "19"]
             self._board_size_var.set("19")
             self._size_combo["state"] = "readonly"
+            # Disable AI controller selection for non-Reversi
+            self._black_controller_var.set("Human")
+            self._white_controller_var.set("Human")
+            self._black_controller_combo["state"] = "disabled"
+            self._white_controller_combo["state"] = "disabled"
         else:
             self._size_combo["values"] = [str(i) for i in range(8, 20)]
             self._board_size_var.set("15")
             self._size_combo["state"] = "readonly"
+            # Disable AI controller selection for non-Reversi
+            self._black_controller_var.set("Human")
+            self._white_controller_var.set("Human")
+            self._black_controller_combo["state"] = "disabled"
+            self._white_controller_combo["state"] = "disabled"
 
     def _set_game_buttons_state(self, state: str) -> None:
         """Enable or disable game action buttons."""
@@ -231,6 +288,9 @@ class GuiClient:
         except ValueError:
             self._show_message("Invalid board size")
             return
+
+        # Read controller settings from UI
+        self._read_controller_settings()
 
         # Setup player accounts before starting
         if not self._setup_players_for_game_gui():
@@ -275,6 +335,10 @@ class GuiClient:
         self._show_message("")
         self._update_display()
         self._update_player_info_labels()
+
+        # If the first player is AI, schedule the AI turn
+        if self._is_current_player_ai():
+            self._root.after(self.AI_DELAY_MS, self._execute_ai_turn)
 
     def _update_display(self) -> None:
         """Update the board display and status labels."""
@@ -433,6 +497,10 @@ class GuiClient:
         if self._game is None or not self._game.is_running():
             return
 
+        # Ignore clicks if it's AI's turn
+        if self._is_current_player_ai():
+            return
+
         # Calculate board coordinates from click position
         x = round((event.x - self.PADDING) / self.CELL_SIZE)
         y = round((event.y - self.PADDING) / self.CELL_SIZE)
@@ -449,6 +517,10 @@ class GuiClient:
             )
             self._show_message("")
             self._update_display()
+
+            # If next player is AI, schedule AI turn
+            if self._game.is_running() and self._is_current_player_ai():
+                self._root.after(self.AI_DELAY_MS, self._execute_ai_turn)
         else:
             self._show_message(f"Invalid move at ({x}, {y})")
 
@@ -474,6 +546,10 @@ class GuiClient:
         if self._game is None:
             return
 
+        # Ignore if it's AI's turn
+        if self._is_current_player_ai():
+            return
+
         # Capture current player before pass (it will switch after)
         current_player = self._game.get_current_player()
 
@@ -482,6 +558,10 @@ class GuiClient:
             self._recorder.record_move(current_player, "pass")
             self._show_message("")
             self._update_display()
+
+            # If next player is AI, schedule AI turn
+            if self._game.is_running() and self._is_current_player_ai():
+                self._root.after(self.AI_DELAY_MS, self._execute_ai_turn)
         else:
             if self._game_type == "gomoku":
                 self._show_message("Pass not allowed in Gomoku")
@@ -584,8 +664,112 @@ class GuiClient:
 
                 self._show_message("Game loaded! Recording restarted.")
                 self._update_display()
+
+                # If next player is AI, schedule AI turn
+                if self._game.is_running() and self._is_current_player_ai():
+                    self._root.after(self.AI_DELAY_MS, self._execute_ai_turn)
             else:
                 self._show_message("Failed to load")
+
+    def _read_controller_settings(self) -> None:
+        """Read controller settings from the UI combo boxes."""
+        # Map display text to internal controller strings
+        controller_map = {
+            "Human": self.CONTROLLER_HUMAN,
+            "AI (Level 1)": self.CONTROLLER_AI1,
+            "AI (Level 2)": self.CONTROLLER_AI2,
+            "AI (Level 3)": self.CONTROLLER_AI3,
+        }
+
+        black_text = self._black_controller_var.get()
+        white_text = self._white_controller_var.get()
+
+        self._black_controller = controller_map.get(black_text, self.CONTROLLER_HUMAN)
+        self._white_controller = controller_map.get(white_text, self.CONTROLLER_HUMAN)
+
+    def _is_current_player_ai(self) -> bool:
+        """
+        Check if the current player is controlled by AI.
+
+        Returns:
+            True if current player is AI-controlled, False otherwise.
+        """
+        if self._game is None:
+            return False
+        if self._game_type != "reversi":
+            return False
+
+        current = self._game.get_current_player()
+        if current == Player.BLACK:
+            return self._black_controller != self.CONTROLLER_HUMAN
+        else:
+            return self._white_controller != self.CONTROLLER_HUMAN
+
+    def _get_current_controller(self) -> str:
+        """Get the controller type for the current player."""
+        if self._game is None:
+            return self.CONTROLLER_HUMAN
+        current = self._game.get_current_player()
+        if current == Player.BLACK:
+            return self._black_controller
+        else:
+            return self._white_controller
+
+    def _execute_ai_turn(self) -> None:
+        """Execute an AI turn for the current player (Reversi only)."""
+        # Guard conditions
+        if self._game is None:
+            return
+        if not self._game.is_running():
+            return
+        if self._game_type != "reversi":
+            return
+        if not self._is_current_player_ai():
+            return
+
+        # Prevent re-entry
+        if self._ai_thinking:
+            return
+        self._ai_thinking = True
+
+        try:
+            current = self._game.get_current_player()
+            controller = self._get_current_controller()
+
+            # Get AI move based on controller type
+            if controller == self.CONTROLLER_AI3:
+                move = choose_mcts_move(self._game)
+                ai_label = "AI3"
+            elif controller == self.CONTROLLER_AI2:
+                move = choose_weighted_move(self._game)
+                ai_label = "AI2"
+            else:  # ai1
+                move = choose_random_move(self._game)
+                ai_label = "AI1"
+
+            player_name = "Black" if current == Player.BLACK else "White"
+
+            if move is not None:
+                x, y = move
+                if self._game.play_move(x, y):
+                    # Record the AI move
+                    self._recorder.record_move(current, "move", x, y)
+                    self._show_message(f"{ai_label} ({player_name}): ({x}, {y})")
+            else:
+                # No legal moves, try to pass
+                if self._game.pass_turn():
+                    self._recorder.record_move(current, "pass")
+                    self._show_message(f"{ai_label} ({player_name}) passes")
+
+            # Update the display
+            self._update_display()
+
+            # If game is still running and next player is also AI, schedule next turn
+            if self._game.is_running() and self._is_current_player_ai():
+                self._root.after(self.AI_DELAY_MS, self._execute_ai_turn)
+
+        finally:
+            self._ai_thinking = False
 
     def _login_or_register_player_gui(
         self, role: str
