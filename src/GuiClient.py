@@ -10,6 +10,7 @@ Functions:
     - run_gui: Convenience entry-point that instantiates and starts `GuiClient`
 """
 
+import json
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog
 
@@ -62,6 +63,11 @@ class GuiClient:
 
         # Game recorder for move history
         self._recorder: GameRecorder = GameRecorder()
+
+        # Replay mode state
+        self._replay_mode: bool = False
+        self._replay_data: dict | None = None
+        self._replay_index: int = 0
 
         # Create main window
         self._root = tk.Tk()
@@ -215,6 +221,32 @@ class GuiClient:
         )
         self._load_btn.pack(pady=3)
 
+        self._replay_btn = ttk.Button(
+            right_frame, text="Replay...", command=self._on_replay, width=btn_width
+        )
+        self._replay_btn.pack(pady=3)
+
+        ttk.Separator(right_frame, orient="horizontal").pack(fill="x", pady=10)
+
+        # Replay control buttons (initially hidden/disabled)
+        self._replay_next_btn = ttk.Button(
+            right_frame,
+            text="Next",
+            command=self._apply_next_replay_move,
+            width=btn_width,
+        )
+        self._replay_next_btn.pack(pady=3)
+        self._replay_next_btn.pack_forget()  # Hide initially
+
+        self._replay_exit_btn = ttk.Button(
+            right_frame,
+            text="Exit Replay",
+            command=self._exit_replay_mode,
+            width=btn_width,
+        )
+        self._replay_exit_btn.pack(pady=3)
+        self._replay_exit_btn.pack_forget()  # Hide initially
+
         ttk.Separator(right_frame, orient="horizontal").pack(fill="x", pady=10)
 
         self._restart_btn = ttk.Button(
@@ -282,6 +314,11 @@ class GuiClient:
 
     def _start_game(self) -> None:
         """Start a new game with the selected settings."""
+        # Block during replay mode
+        if self._replay_mode:
+            self._show_message("Exit replay first")
+            return
+
         self._game_type = self._game_type_var.get()
         try:
             self._board_size = int(self._board_size_var.get())
@@ -494,6 +531,10 @@ class GuiClient:
 
     def _on_canvas_click(self, event: tk.Event) -> None:
         """Handle click on the canvas to place a stone."""
+        # Block during replay mode
+        if self._replay_mode:
+            return
+
         if self._game is None or not self._game.is_running():
             return
 
@@ -526,6 +567,11 @@ class GuiClient:
 
     def _on_undo(self) -> None:
         """Handle Undo button click."""
+        # Block during replay mode
+        if self._replay_mode:
+            self._show_message("Disabled in replay")
+            return
+
         if self._game is None:
             return
 
@@ -543,6 +589,11 @@ class GuiClient:
 
     def _on_pass(self) -> None:
         """Handle Pass button click."""
+        # Block during replay mode
+        if self._replay_mode:
+            self._show_message("Disabled in replay")
+            return
+
         if self._game is None:
             return
 
@@ -572,6 +623,11 @@ class GuiClient:
 
     def _on_resign(self) -> None:
         """Handle Resign button click."""
+        # Block during replay mode
+        if self._replay_mode:
+            self._show_message("Disabled in replay")
+            return
+
         if self._game is None or not self._game.is_running():
             return
 
@@ -589,6 +645,11 @@ class GuiClient:
 
     def _on_save(self) -> None:
         """Handle Save button click."""
+        # Block during replay mode
+        if self._replay_mode:
+            self._show_message("Disabled in replay")
+            return
+
         if self._game is None:
             return
 
@@ -627,6 +688,11 @@ class GuiClient:
 
     def _on_load(self) -> None:
         """Handle Load button click."""
+        # Block during replay mode
+        if self._replay_mode:
+            self._show_message("Disabled in replay")
+            return
+
         if self._game is None:
             return
 
@@ -670,6 +736,219 @@ class GuiClient:
                     self._root.after(self.AI_DELAY_MS, self._execute_ai_turn)
             else:
                 self._show_message("Failed to load")
+
+    def _on_replay(self) -> None:
+        """Handle Replay button click - enter replay mode."""
+        # Block if already in replay mode
+        if self._replay_mode:
+            self._show_message("Already in replay mode")
+            return
+
+        # Open file dialog to select replay file
+        filepath = filedialog.askopenfilename(
+            filetypes=[
+                ("Replay files", "*.replay.json"),
+                ("JSON files", "*.json"),
+                ("All files", "*.*"),
+            ],
+            title="Select Replay File",
+        )
+        if not filepath:
+            return
+
+        # Load replay data
+        replay_data = self._load_replay_data(filepath)
+        if replay_data is None:
+            self._show_message("Failed to load replay")
+            return
+
+        # Validate required fields
+        if "game_type" not in replay_data or "board_size" not in replay_data:
+            self._show_message("Invalid replay format")
+            return
+
+        # Enter replay mode
+        self._enter_replay_mode(replay_data)
+
+    def _load_replay_data(self, path: str) -> dict | None:
+        """
+        Load replay data from a JSON file.
+
+        Args:
+            path: Path to the replay JSON file.
+
+        Returns:
+            The replay data dictionary, or None on error.
+        """
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, IOError, OSError):
+            return None
+
+    def _enter_replay_mode(self, replay_data: dict) -> None:
+        """
+        Enter replay mode with the given replay data.
+
+        Args:
+            replay_data: The loaded replay JSON data.
+        """
+        # Store replay state
+        self._replay_mode = True
+        self._replay_data = replay_data
+        self._replay_index = 0
+
+        # Extract metadata
+        self._game_type = replay_data.get("game_type", "gomoku")
+        self._board_size = replay_data.get("board_size", 15)
+        black_username = replay_data.get("black_username")
+        white_username = replay_data.get("white_username")
+
+        # Create a new Game instance
+        self._game = GameFactory.create_game(self._game_type)
+        if self._game is None:
+            self._show_message(f"Game type '{self._game_type}' not available")
+            self._replay_mode = False
+            self._replay_data = None
+            return
+
+        # Start the game
+        try:
+            self._game.start(self._board_size)
+        except ValueError as e:
+            self._show_message(str(e))
+            self._replay_mode = False
+            self._replay_data = None
+            return
+
+        # Update UI vars
+        self._game_type_var.set(self._game_type)
+        self._board_size_var.set(str(self._board_size))
+
+        # Resize canvas
+        canvas_size = self._board_size * self.CELL_SIZE + 2 * self.PADDING
+        self._canvas.config(width=canvas_size, height=canvas_size)
+
+        # Disable normal game buttons
+        self._set_game_buttons_state("disabled")
+        self._start_btn["state"] = "disabled"
+        self._game_type_combo["state"] = "disabled"
+        self._size_combo["state"] = "disabled"
+        self._black_controller_combo["state"] = "disabled"
+        self._white_controller_combo["state"] = "disabled"
+        self._replay_btn["state"] = "disabled"
+
+        # Show replay control buttons
+        self._replay_next_btn.pack(pady=3)
+        self._replay_exit_btn.pack(pady=3)
+
+        # Update player info labels with replay usernames
+        black_label = black_username if black_username else "unknown"
+        white_label = white_username if white_username else "unknown"
+        self._black_info_label["text"] = f"Black: {black_label}"
+        self._white_info_label["text"] = f"White: {white_label}"
+
+        # Update display
+        self._update_display()
+
+        # Show replay info
+        total_moves = len(replay_data.get("moves", []))
+        self._show_message(f"Replay loaded ({total_moves} moves)")
+        self._status_label["text"] = "Status: Replay - Press Next"
+
+    def _apply_next_replay_move(self) -> None:
+        """Apply the next move in the replay sequence."""
+        if not self._replay_mode or self._replay_data is None:
+            return
+
+        moves = self._replay_data.get("moves", [])
+
+        # Check if replay is finished
+        if self._replay_index >= len(moves):
+            self._show_message("Replay finished")
+            self._status_label["text"] = "Status: Replay complete"
+            return
+
+        # Get the current move
+        move = moves[self._replay_index]
+        action = move.get("action", "")
+        player_str = move.get("player", "black")
+        move_index = move.get("move_index", self._replay_index)
+        x = move.get("x")
+        y = move.get("y")
+
+        # Get username for display
+        if player_str == "black":
+            username = self._replay_data.get("black_username") or "Black"
+        else:
+            username = self._replay_data.get("white_username") or "White"
+
+        # Apply the action
+        success = False
+        if action == "move" and x is not None and y is not None:
+            success = self._game.play_move(x, y)
+            action_desc = f"move ({x}, {y})"
+        elif action == "pass":
+            success = self._game.pass_turn()
+            action_desc = "pass"
+        elif action == "resign":
+            self._game.resign()
+            success = True
+            action_desc = "resign"
+        else:
+            self._show_message(f"Unknown action: {action}")
+            self._replay_index += 1
+            return
+
+        if success:
+            self._replay_index += 1
+            # Update display
+            self._update_display()
+            # Show move info
+            player_label = player_str.capitalize()
+            self._show_message(
+                f"Move {move_index}: {player_label} ({username}) {action_desc}"
+            )
+
+            # Update status
+            remaining = len(moves) - self._replay_index
+            if remaining > 0:
+                self._status_label["text"] = f"Status: Replay ({remaining} left)"
+            else:
+                self._status_label["text"] = "Status: Replay complete"
+        else:
+            self._show_message(f"Failed to apply move {move_index}")
+            self._replay_index += 1  # Skip failed move
+
+    def _exit_replay_mode(self) -> None:
+        """Exit replay mode and return to normal state."""
+        # Clear replay state
+        self._replay_mode = False
+        self._replay_data = None
+        self._replay_index = 0
+
+        # Clear game state
+        self._game = None
+
+        # Hide replay control buttons
+        self._replay_next_btn.pack_forget()
+        self._replay_exit_btn.pack_forget()
+
+        # Re-enable normal controls
+        self._start_btn["state"] = "normal"
+        self._game_type_combo["state"] = "readonly"
+        self._replay_btn["state"] = "normal"
+        self._on_game_type_changed()  # Reset size combo state
+
+        # Reset labels
+        self._black_info_label["text"] = "Black: -"
+        self._white_info_label["text"] = "White: -"
+        self._player_label["text"] = "Current: -"
+        self._status_label["text"] = "Status: Not started"
+        self._show_message("")
+
+        # Clear the canvas
+        self._canvas.delete("all")
 
     def _read_controller_settings(self) -> None:
         """Read controller settings from the UI combo boxes."""
@@ -926,6 +1205,10 @@ class GuiClient:
         Args:
             game: The game instance that has ended.
         """
+        # Don't update stats during replay mode
+        if self._replay_mode:
+            return
+
         status = game.get_status()
 
         # Determine winners based on game status
