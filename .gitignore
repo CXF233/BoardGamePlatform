@@ -1,5 +1,12 @@
 /*.docx
+/*.json
+/*.txt
+
 prompt*.md
+
 __pycache__/
+
 /docs/*.pdf
+/docs/*.html
+
 .DS_Store

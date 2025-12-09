@@ -655,7 +655,6 @@ class GuiClient:
 
         filepath = filedialog.asksaveasfilename(
             defaultextension=".txt",
-            filetypes=[("Text files", "*.txt"), ("All files", "*.*")],
             title="Save Game",
         )
         if filepath:
@@ -697,7 +696,6 @@ class GuiClient:
             return
 
         filepath = filedialog.askopenfilename(
-            filetypes=[("Text files", "*.txt"), ("All files", "*.*")],
             title="Load Game",
         )
         if filepath:
@@ -746,11 +744,6 @@ class GuiClient:
 
         # Open file dialog to select replay file
         filepath = filedialog.askopenfilename(
-            filetypes=[
-                ("Replay files", "*.replay.json"),
-                ("JSON files", "*.json"),
-                ("All files", "*.*"),
-            ],
             title="Select Replay File",
         )
         if not filepath:

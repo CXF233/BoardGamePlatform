@@ -42,7 +42,7 @@
 - 添加棋局录像与回放功能
 - 实现用户账号管理系统
 
-### 1.3 本文目的
+### 1.3 文档范围
 
 本文档旨在汇总棋类对战平台的完整设计与实现，详细说明系统架构、关键模块、设计模式的应用，以及扩展部分（黑白棋、AI、账号、录像）的实现方案，为课程考核提供完整的设计文档。
 
@@ -88,7 +88,7 @@
 |------|----------|
 | 编程语言 | Python 3.11+ |
 | GUI 框架 | Tkinter（Python 标准库） |
-| 操作系统 | macOS / Windows / Linux |
+| 操作系统 | macOS |
 | 开发工具 | Visual Studio Code |
 | 版本控制 | Git |
 
@@ -115,6 +115,7 @@ homework-big/
 ├── docs/                         # 文档目录
 │   ├── design_phase1_snapshot.md # Phase 1 设计快照
 │   ├── design_phase2_snapshot.md # Phase 2 设计快照
+│   ├── report2.md                # Phase 1 实验报告
 │   └── report2.md                # 本实验报告
 ├── test/                         # 测试目录
 │   ├── smoke-test-1.py           # 基础功能测试
@@ -183,7 +184,7 @@ python reversi_ai_battle.py 20 2v3   # AI2 vs AI3，20 局
 ┌─────────────────────────────────────────────────────────────┐
 │                     表现层 (UI Layer)                        │
 │  ConsoleClient, GuiClient, replay_console                   │
-│  职责：用户交互、事件处理、界面显示                           │
+│  职责：用户交互、事件处理、界面显示                               │
 └─────────────────────────────────────────────────────────────┘
                             │
                             │ 调用
@@ -191,7 +192,7 @@ python reversi_ai_battle.py 20 2v3   # AI2 vs AI3，20 局
 ┌─────────────────────────────────────────────────────────────┐
 │                   服务层 (Service Layer)                     │
 │  ReversiAI, Accounts, GameRecorder                          │
-│  职责：AI 决策、账号管理、录像记录                            │
+│  职责：AI 决策、账号管理、录像记录                               │
 └─────────────────────────────────────────────────────────────┘
                             │
                             │ 调用
@@ -199,7 +200,7 @@ python reversi_ai_battle.py 20 2v3   # AI2 vs AI3，20 局
 ┌─────────────────────────────────────────────────────────────┐
 │                   领域层 (Domain Layer)                      │
 │  Game (ABC), GomokuGame, GoGame, ReversiGame, Board, Cell   │
-│  职责：游戏规则、状态管理                                     │
+│  职责：游戏规则、状态管理                                       │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -935,8 +936,8 @@ Running 20 games: AI3 (MCTS) vs AI2 (weighted)
 ...
 ============================================================
 Results after 20 games:
-  AI3 (MCTS) wins:     15 (75.0%)
-  AI2 (weighted) wins:  5 (25.0%)
+  AI3 (MCTS) wins:     18 (90.0%)
+  AI2 (weighted) wins:  2 (10.0%)
   Draws:                0 (0.0%)
 
 ✓ AI3 (MCTS) is clearly stronger than AI2 (weighted)!
@@ -946,8 +947,8 @@ Results after 20 games:
 
 | 对战组合 | 高级 AI 胜率 | 结论 |
 |----------|-------------|------|
-| AI2 vs AI1 | 约 90% | AI2 明显强于 AI1 |
-| AI3 vs AI2 | 约 70-80% | AI3 稳定强于 AI2 |
+| AI2 vs AI1 | 约 90% | AI2 稳定强于 AI1 |
+| AI3 vs AI2 | 约 90% | AI3 稳定强于 AI2 |
 | AI3 vs AI1 | 约 95%+ | AI3 远强于 AI1 |
 
 测试结果验证了三级 AI 的强弱层次分明，符合设计预期。
@@ -1083,7 +1084,7 @@ Results after 20 games:
 └──────────────────────────────────────────────────────────────┘
 ```
 
-#### 9.1.2 核心类图（Mermaid 格式）
+#### 9.1.2 核心类图
 
 ```mermaid
 classDiagram
@@ -1453,8 +1454,8 @@ python smoke-test-2.py
 
 ### 9.3 仓库与演示链接
 
-- **代码仓库：** [待填入 GitHub 仓库链接]
-- **演示视频：** [待填入演示视频链接]
+- **[代码仓库](https://github.com/CXF233/BoardGamePlatform)**: https://github.com/CXF233/BoardGamePlatform
+- **演示视频**: https://cloud.tsinghua.edu.cn/d/a0c63e7ef3a344099861/
 
 ---
 
